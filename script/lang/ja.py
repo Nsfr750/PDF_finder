@@ -170,13 +170,21 @@ TRANSLATIONS = {
         "language_manager.language_switch_failed": "{language}への変更に失敗しました: {error}",
         
         # Sponsor dialog
-        "sponsor.title": "開発を支援",
+        "sponsor.window_title": "開発を支援",
+        "sponsor.title": "PDF Duplicate Finder を支援",
         "sponsor.message": "PDF重複ファイルファインダーは無料のオープンソースソフトウェアです。\n\nこのアプリが気に入ったら、開発の支援をご検討ください。",
-        "sponsor.github_sponsors": "GitHubスポンサー",
-        "sponsor.patreon": "Patreon",
-        "sponsor.paypal": "PayPal",
-        "sponsor.monero": "Monero (XMR)",
-        "sponsor.close": "閉じる",
+        "sponsor.links.github_sponsors": "GitHub Sponsors",
+        "sponsor.links.paypal": "PayPalで寄付",
+        "sponsor.monero.label": "Monero:",
+        "sponsor.qr_tooltip": "スキャンしてXMRを寄付",
+        "sponsor.ways_to_support": "支援方法:",
+        "sponsor.other_ways.title": "その他の支援方法:",
+        "sponsor.other_ways.star": "プロジェクトにスターを付ける:",
+        "sponsor.other_ways.report": "バグを報告し、機能を提案する",
+        "sponsor.other_ways.share": "役に立つと思う人と共有する",
+        "sponsor.buttons.donate_paypal": "PayPalで寄付する",
+        "sponsor.buttons.copy_monero": "Moneroアドレスをコピー",
+        "sponsor.buttons.copied": "コピーしました!",
         
         # Updates
         "updates.window_title": "ソフトウェア更新",
@@ -270,7 +278,14 @@ TRANSLATIONS = {
         # Toolbar translation keys (added to fix toolbar translation issues)
         "Cache Manager": "キャッシュマネージャー",
         "Manage PDF hash cache settings and operations": "PDFハッシュキャッシュの設定と操作を管理",
-        "Refresh Language": "言語を更新"
+        "Refresh Language": "言語を更新",
+        # About dialog
+        "about.title": "PDF Duplicate Finder について",
+        "about.version": "バージョン {version}",
+        "about.description": "コンピューター上の重複したPDFファイルを見つけて管理するためのツール。\n\nPDF Duplicate Finderは、内容に基づいて重複するPDFドキュメントを識別して削除することで、ディスク容量の節約に役立ちます。",
+        "about.system_info": "<b>システム情報:</b>",
+        "about.copyright": "© {year} Nsfr750\nこのソフトウェアはGPL3ライセンスの下でライセンスされています。",
+        "about.close": "閉じる"
     }
 }
 

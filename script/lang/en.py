@@ -514,13 +514,14 @@ TRANSLATIONS = {
         "sponsor.other_ways.share": "Share with others who might find it useful",
         "sponsor.buttons.donate_paypal": "Donate with PayPal",
         "sponsor.buttons.copy_monero": "Copy Monero Address",
+        "sponsor.buttons.copied": "Copied!",
         
         # About dialog
         "about.title": "About PDF Duplicate Finder",
         "about.version": "Version {version}",
         "about.description": "A tool to find and manage duplicate PDF files on your computer.\n\nPDF Duplicate Finder helps you save disk space by identifying and removing duplicate PDF documents based on their content.",
         "about.system_info": "<b>System Information:</b>",
-        "about.copyright": " {year} Nsfr750\nThis software is licensed under the GPL3 License.",
+        "about.copyright": "© {year} Nsfr750\nThis software is licensed under the GPL3 License.",
         "about.close": "Close",
         "refresh_language": "Refresh Language",
         

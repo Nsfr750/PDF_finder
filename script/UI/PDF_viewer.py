@@ -4,7 +4,7 @@ PDF Viewer Module for PDF Duplicate Finder.
 This module provides an enhanced PDF viewer with navigation, zoom, and search capabilities.
 """
 import os
-import fitz  # PyMuPDF
+import pymupdf
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
                             QFileDialog, QMessageBox, QSlider, QLineEdit, QToolBar, 
                             QSizePolicy, QMainWindow, QApplication, QSplitter, QScrollArea,
@@ -268,7 +268,7 @@ class PDFViewer(QMainWindow):
             
             # Open the new document with error handling for file access
             try:
-                self.doc = fitz.open(abs_path)
+                self.doc = pymupdf.open(abs_path)
             except Exception as e:
                 raise RuntimeError(f"Failed to open PDF: {str(e)}")
                 
@@ -315,7 +315,7 @@ class PDFViewer(QMainWindow):
             page = self.doc.load_page(self.current_page)
             
             # Calculate the zoom factor (72 DPI * zoom)
-            zoom_matrix = fitz.Matrix(self.zoom, self.zoom)
+            zoom_matrix = pymupdf.Matrix(self.zoom, self.zoom)
             
             # Render the page to a pixmap
             pix = page.get_pixmap(matrix=zoom_matrix, alpha=False)

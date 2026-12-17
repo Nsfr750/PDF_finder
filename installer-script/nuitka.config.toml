@@ -32,8 +32,7 @@ include_qt_plugins = [
 follow_imports = true
 include_package = [
   "PyQt6",
-  "fitz",
-  "PyMuPDF",
+  "pymupdf",
   "wand",
   "numpy",
   "cv2",

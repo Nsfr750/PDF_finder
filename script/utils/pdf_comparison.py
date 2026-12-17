@@ -11,7 +11,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Optional, Tuple, Dict, Any, List
 
-import fitz  # PyMuPDF
+import pymupdf
 import numpy as np
 import cv2
 from wand.image import Image as WandImage
@@ -49,7 +49,7 @@ class PDFComparator:
             PDFType indicating the type of PDF
         """
         try:
-            doc = fitz.open(file_path)
+            doc = pymupdf.open(file_path)
             has_text = False
             has_images = False
             
@@ -121,8 +121,8 @@ class PDFComparator:
         """
         try:
             # Open both PDFs
-            doc1 = fitz.open(file1)
-            doc2 = fitz.open(file2)
+            doc1 = pymupdf.open(file1)
+            doc2 = pymupdf.open(file2)
             
             # Check if page counts match
             if len(doc1) != len(doc2):
@@ -266,7 +266,7 @@ class PDFComparator:
             Extracted text as a string
         """
         try:
-            doc = fitz.open(file_path)
+            doc = pymupdf.open(file_path)
             text = ""
             for page in doc:
                 text += page.get_text() + "\n"

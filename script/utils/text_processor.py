@@ -5,7 +5,7 @@ import threading
 import signal
 from typing import Dict, List, Optional
 from dataclasses import dataclass
-import fitz  # PyMuPDF
+import pymupdf
 
 logger = logging.getLogger(__name__)
 
@@ -38,7 +38,7 @@ class TextProcessor:
         
         def extract_worker():
             try:
-                doc = fitz.open(file_path)
+                doc = pymupdf.open(file_path)
                 text = ""
                 for page in doc:
                     text += page.get_text("text") + "\n"

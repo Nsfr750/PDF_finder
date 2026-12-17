@@ -5,6 +5,7 @@ This module provides UI components for managing the PDF hash cache,
 including viewing cache statistics, clearing cache, and configuring cache settings.
 """
 import os
+from pathlib import Path
 from typing import Dict, Any, Optional
 from PyQt6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 

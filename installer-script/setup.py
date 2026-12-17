@@ -53,7 +53,7 @@ def read_requirements():
     except FileNotFoundError:
         print("Warning: requirements.txt not found, using default dependencies")
         requirements = [
-            "PyMuPDF>=1.23.0",
+            "PyMuPDF>=1.24.3",
             "PyPDF2>=3.0.0",
             "PyQt6>=6.6.0",
             "Wand>=0.6.10",

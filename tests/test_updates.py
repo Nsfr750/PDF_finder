@@ -4,13 +4,14 @@ Test script to verify that the updates.py correctly saves and reads configuratio
 in the config/ directory at the project root.
 """
 
+import pytest
 import os
 import sys
 import json
 from pathlib import Path
 
 # Add the script directory to the path
-sys.path.insert(0, str(Path(__file__).parent / 'script'))
+sys.path.insert(0, str(Path(__file__).parent.parent / 'script'))
 
 from utils.updates import UpdateChecker, CONFIG_DIR, UPDATES_FILE
 
@@ -25,7 +26,7 @@ def test_updates_config():
     print(f"CONFIG_DIR exists: {CONFIG_DIR.exists()}")
     
     # Expected config directory should be at project root
-    expected_config_dir = Path(__file__).parent / 'config'
+    expected_config_dir = Path(__file__).parent.parent / 'config'
     print(f"Expected config directory: {expected_config_dir}")
     print(f"Expected config directory absolute path: {expected_config_dir.absolute()}")
     
@@ -34,7 +35,7 @@ def test_updates_config():
         print("✓ Updates module correctly points to the project root config/ directory")
     else:
         print("✗ Updates module does not point to the expected config/ directory")
-        return False
+        pytest.fail("Test failed")
     
     # Check the UPDATES_FILE path
     print(f"UPDATES_FILE: {UPDATES_FILE}")
@@ -50,7 +51,7 @@ def test_updates_config():
         print("✓ Updates file correctly points to the project root config/updates.json")
     else:
         print("✗ Updates file does not point to the expected config/updates.json")
-        return False
+        pytest.fail("Test failed")
     
     # Test the UpdateChecker functionality
     print("\nTesting UpdateChecker...")
@@ -66,7 +67,7 @@ def test_updates_config():
         print("✓ UpdateChecker correctly uses the project root config/updates.json")
     else:
         print("✗ UpdateChecker does not use the expected config/updates.json")
-        return False
+        pytest.fail("Test failed")
     
     # Test loading and saving configuration
     print("\nTesting configuration loading and saving...")
@@ -100,14 +101,14 @@ def test_updates_config():
                 print("✓ Config content matches what was saved")
             else:
                 print("✗ Config content does not match what was saved")
-                return False
+                pytest.fail("Test failed")
                 
         except Exception as e:
             print(f"✗ Error reading config file: {e}")
-            return False
+            pytest.fail("Test failed")
     else:
         print("✗ Config file was not created")
-        return False
+        pytest.fail("Test failed")
     
     # Test loading the saved config
     new_checker = UpdateChecker(current_version="1.0.0")
@@ -119,10 +120,10 @@ def test_updates_config():
         print("✗ Config was not loaded correctly")
         print(f"Expected: {test_config}")
         print(f"Got: {loaded_config}")
-        return False
+        pytest.fail("Test failed")
     
     print("✓ All updates configuration tests passed!")
-    return True
+    return
 
 if __name__ == "__main__":
     success = test_updates_config()

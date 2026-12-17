@@ -4,11 +4,12 @@ Test script to verify the cache manager fix works correctly.
 This script tests that the cache manager can be opened without requiring a prior scan.
 """
 
+import pytest
 import sys
 import os
 
 # Add the script directory to the path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'script'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'script'))
 
 def test_cache_manager_fix():
     """Test that the cache manager can be initialized properly."""
@@ -16,7 +17,9 @@ def test_cache_manager_fix():
     
     try:
         # Test the logic without GUI components
-        from script.simple_translations import TRANSLATIONS
+        from script.lang.en import TRANSLATIONS as EN_TRANSLATIONS
+        from script.lang.it import TRANSLATIONS as IT_TRANSLATIONS
+        TRANSLATIONS = {**EN_TRANSLATIONS, **IT_TRANSLATIONS}
         
         # Verify that cache manager translations exist
         cache_keys = [
@@ -33,7 +36,7 @@ def test_cache_manager_fix():
                 print(f"  ✅ {key}: {english_translations[key]}")
             else:
                 print(f"  ❌ {key}: NOT FOUND")
-                return False
+                pytest.fail("Test failed")
         
         print("\nTesting Italian translations:")
         italian_translations = TRANSLATIONS.get('it', {})
@@ -42,7 +45,7 @@ def test_cache_manager_fix():
                 print(f"  ✅ {key}: {italian_translations[key]}")
             else:
                 print(f"  ❌ {key}: NOT FOUND")
-                return False
+                pytest.fail("Test failed")
         
         # Test the scanner initialization logic
         print("\nTesting scanner initialization logic...")
@@ -97,11 +100,11 @@ def test_cache_manager_fix():
             print("  ✅ Hash cache available (would show cache manager dialog)")
         
         print("\n✅ All cache manager fix tests passed!")
-        return True
+        return
         
     except Exception as e:
         print(f"❌ Error testing cache manager fix: {e}")
-        return False
+        pytest.fail("Test failed")
 
 def main():
     """Run the cache manager fix test."""

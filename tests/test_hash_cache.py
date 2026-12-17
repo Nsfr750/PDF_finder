@@ -4,13 +4,14 @@ Test script to verify that the hash_cache.py correctly saves and reads cache fil
 in the .data/ directory at the project root.
 """
 
+import pytest
 import os
 import sys
 import sqlite3
 from pathlib import Path
 
 # Add the script directory to the path
-sys.path.insert(0, str(Path(__file__).parent / 'script'))
+sys.path.insert(0, str(Path(__file__).parent.parent / 'script'))
 
 from utils.hash_cache import HashCache
 
@@ -28,7 +29,7 @@ def test_hash_cache_config():
     print(f"Cache directory exists: {cache.cache_dir.exists()}")
     
     # Expected cache directory should be at project root
-    expected_cache_dir = Path(__file__).parent / '.data'
+    expected_cache_dir = Path(__file__).parent.parent / '.data'
     print(f"Expected cache directory: {expected_cache_dir}")
     print(f"Expected cache directory absolute path: {expected_cache_dir.absolute()}")
     
@@ -37,7 +38,7 @@ def test_hash_cache_config():
         print("✓ HashCache correctly points to the project root .data/ directory")
     else:
         print("✗ HashCache does not point to the expected .data/ directory")
-        return False
+        pytest.fail("Test failed")
     
     # Check the database path
     print(f"Database path: {cache.db_path}")
@@ -52,14 +53,14 @@ def test_hash_cache_config():
         print("✓ Database file correctly points to the project root .data/pdf_cache.db")
     else:
         print("✗ Database file does not point to the expected .data/pdf_cache.db")
-        return False
+        pytest.fail("Test failed")
     
     # Check if the database file was created
     if cache.db_path and cache.db_path.exists():
         print("✓ Database file was created successfully")
     else:
         print("✗ Database file was not created")
-        return False
+        pytest.fail("Test failed")
     
     # Test basic cache functionality
     print("\nTesting cache functionality...")
@@ -80,7 +81,7 @@ def test_hash_cache_config():
             print("✓ Cache entry has correct properties")
         else:
             print("✗ Cache entry has incorrect properties")
-            return False
+            pytest.fail("Test failed")
         
         # Retrieve the cached entry
         retrieved_entry = cache.get_cached_entry(test_file)
@@ -88,11 +89,11 @@ def test_hash_cache_config():
             print("✓ Test entry retrieved successfully")
         else:
             print("✗ Test entry retrieval failed")
-            return False
+            pytest.fail("Test failed")
             
     except Exception as e:
         print(f"✗ Error during cache functionality test: {e}")
-        return False
+        pytest.fail("Test failed")
     finally:
         # Clean up the test file
         try:
@@ -114,13 +115,13 @@ def test_hash_cache_config():
                 print("✓ Test entry found in database")
             else:
                 print("✗ Test entry not found in database")
-                return False
+                pytest.fail("Test failed")
         except Exception as e:
             print(f"✗ Error checking database: {e}")
-            return False
+            pytest.fail("Test failed")
     
     print("✓ All hash_cache configuration tests passed!")
-    return True
+    return
 
 if __name__ == "__main__":
     success = test_hash_cache_config()

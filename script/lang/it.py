@@ -504,13 +504,14 @@ TRANSLATIONS = {
         "sponsor.other_ways.share": "Condividi con altri che potrebbero trovare utile",
         "sponsor.buttons.donate_paypal": "Donazione con PayPal",
         "sponsor.buttons.copy_monero": "Copia l'indirizzo Monero",
+        "sponsor.buttons.copied": "Copiato!",
         
         # About dialog
         "about.title": "Informazioni su PDF Duplicate Finder",
         "about.version": "Versione {version}",
         "about.description": "Uno strumento per trovare e gestire i file PDF duplicati sul tuo computer.\n\nPDF Duplicate Finder ti aiuta a risparmiare spazio su disco identificando e rimuovendo i documenti PDF duplicati in base al loro contenuto.",
         "about.system_info": "<b>Informazioni sul sistema:</b>",
-        "about.copyright": " {year} Nsfr750\nQuesto software è rilasciato sotto licenza GPL3.",
+        "about.copyright": "© {year} Nsfr750\nQuesto software è rilasciato sotto licenza GPL3.",
         "about.close": "Chiudi",
         "refresh_language": "Aggiorna lingua",
         

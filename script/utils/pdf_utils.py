@@ -9,7 +9,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import numpy as np
 from wand.image import Image as WandImage
-import fitz  # PyMuPDF
+import pymupdf
 from tqdm import tqdm
 from ..lang.lang_manager import SimpleLanguageManager
 from .settings import settings
@@ -79,7 +79,7 @@ def extract_first_page_pdf(pdf_path: str, progress_callback: callable = None) ->
         """Try to extract first page using PyMuPDF."""
         try:
             # Open the PDF document
-            doc = fitz.open(pdf_path)
+            doc = pymupdf.open(pdf_path)
             if len(doc) == 0:
                 return None
                 
@@ -88,7 +88,7 @@ def extract_first_page_pdf(pdf_path: str, progress_callback: callable = None) ->
             
             # Calculate zoom factor for better quality (2x resolution)
             zoom = 2.0
-            mat = fitz.Matrix(zoom, zoom)
+            mat = pymupdf.Matrix(zoom, zoom)
             
             # Render page to a pixmap
             pix = page.get_pixmap(matrix=mat, alpha=False)
@@ -449,7 +449,7 @@ def get_pdf_info(file_path: str) -> Dict[str, Any]:
         
         # Try to extract PDF metadata
         try:
-            with fitz.open(file_path) as doc:
+            with pymupdf.open(file_path) as doc:
                 info['pages'] = len(doc)
                 
                 # Get document metadata

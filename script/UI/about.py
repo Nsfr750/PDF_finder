@@ -89,16 +89,16 @@ class AboutDialog(QDialog):
         layout.addWidget(sys_info)
         
         # Copyright and license
-        copyright = QLabel(
+        self.copyright_label = QLabel(
             self.language_manager.tr(
                 "about.copyright",
-                " {year} Nsfr750\n"
+                "© {year} Tuxxle\n"
                 "This software is licensed under the GPL3 License."
-            ).format(year="2025")
+            ).format(year="2026")
         )
-        copyright.setStyleSheet("color: white; font-size: 11px;")
-        copyright.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        layout.addWidget(copyright)
+        self.copyright_label.setStyleSheet("color: white; font-size: 11px;")
+        self.copyright_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        layout.addWidget(self.copyright_label)
         
         # Buttons
         buttons = QHBoxLayout()
@@ -167,17 +167,13 @@ class AboutDialog(QDialog):
                 break
         
         # Update description and other translatable text
-        for widget in self.findChildren(QLabel):
-            if widget.text() == "System Information:":
-                widget.setText(self.language_manager.tr("about.system_info", "<b>System Information:</b>"))
-            elif "This software is licensed" in widget.text():
-                widget.setText(
-                    self.language_manager.tr(
-                        "about.copyright",
-                        " {year} Nsfr750\n"
-                        "This software is licensed under the GPL3 License."
-                    ).format(year="2025")
-                )
+        self.copyright_label.setText(
+            self.language_manager.tr(
+                "about.copyright",
+                "© {year} Tuxxle\n"
+                "This software is licensed under the GPL3 License."
+            ).format(year="2026")
+        )
         
         # Update button text
         for button in self.findChildren(QPushButton):

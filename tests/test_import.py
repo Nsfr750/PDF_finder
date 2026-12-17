@@ -1,50 +1,23 @@
 #!/usr/bin/env python3
-"""
-Test script to check if imports work correctly
-"""
-print("Starting import test...")
+"""Smoke test to check that key modules import correctly."""
+import importlib
 
-try:
-    print("Importing standard libraries...")
-    import os
-    import sys
-    from pathlib import Path
-    print("✓ Standard libraries imported successfully")
-except Exception as e:
-    print(f"✗ Error importing standard libraries: {e}")
-    sys.exit(1)
+import pytest
 
-try:
-    print("Importing PyQt6...")
-    from PyQt6.QtWidgets import QApplication
-    from PyQt6.QtCore import Qt
-    print("✓ PyQt6 imported successfully")
-except Exception as e:
-    print(f"✗ Error importing PyQt6: {e}")
-    sys.exit(1)
+MODULES = [
+    "script.utils.settings",
+    "script.lang.lang_manager",
+    "script.UI.main_window",
+]
 
-try:
-    print("Importing custom modules...")
-    from script.settings import AppSettings
-    print("✓ AppSettings imported successfully")
-except Exception as e:
-    print(f"✗ Error importing AppSettings: {e}")
-    sys.exit(1)
 
-try:
-    print("Importing SimpleLanguageManager...")
-    from script.simple_lang_manager import SimpleLanguageManager
-    print("✓ SimpleLanguageManager imported successfully")
-except Exception as e:
-    print(f"✗ Error importing SimpleLanguageManager: {e}")
-    sys.exit(1)
+def test_pyqt6_imports():
+    """Check that PyQt6 imports correctly."""
+    from PyQt6.QtCore import Qt  # noqa: F401
+    from PyQt6.QtWidgets import QApplication  # noqa: F401
 
-try:
-    print("Importing MainWindow...")
-    from script.main_window import MainWindow
-    print("✓ MainWindow imported successfully")
-except Exception as e:
-    print(f"✗ Error importing MainWindow: {e}")
-    sys.exit(1)
 
-print("All imports successful!")
+@pytest.mark.parametrize("module_name", MODULES)
+def test_module_imports(module_name):
+    """Check that each project module imports without errors."""
+    importlib.import_module(module_name)

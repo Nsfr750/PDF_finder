@@ -72,33 +72,6 @@ class MenuBar(QObject):
         self.menus['help'] = self.create_help_menu()
         self.menubar.addMenu(self.menus['help'])
     
-    def retranslate_ui(self):
-        """Retranslate all menu items when the language changes."""
-        try:
-            # Rebuild all menus with the new language
-            self.setup_menus()
-            
-            logger.debug("Menu bar retranslated successfully")
-            
-        except Exception as e:
-            logger.error(f"Error retranslating menu bar: {e}")
-            import traceback
-            traceback.print_exc()
-    
-    def on_language_changed(self, language_code: str):
-        """Handle language change events.
-        
-        Args:
-            language_code: The new language code (e.g., 'en', 'it')
-        """
-        try:
-            logger.debug(f"Language changed to: {language_code}")
-            self.retranslate_ui()
-        except Exception as e:
-            logger.error(f"Error in on_language_changed: {e}")
-            import traceback
-            traceback.print_exc()
-    
     def create_file_menu(self) -> QMenu:
         """Create the File menu.
         

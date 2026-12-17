@@ -560,8 +560,8 @@ class HashCache:
         
         def count_worker():
             try:
-                import fitz
-                with fitz.open(file_path) as doc:
+                import pymupdf
+                with pymupdf.open(file_path) as doc:
                     result_container['count'] = len(doc)
             except Exception as e:
                 result_container['error'] = e

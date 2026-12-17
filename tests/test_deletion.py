@@ -2,13 +2,14 @@
 """
 Test script to verify file deletion functionality.
 """
+import pytest
 import os
 import sys
 import tempfile
 from pathlib import Path
 
 # Add the script directory to the path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'script'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'script'))
 
 from script.utils.delete import delete_files
 from PyQt6.QtWidgets import QApplication, QMessageBox
@@ -30,7 +31,7 @@ def test_file_deletion():
         print("✓ Test file exists")
     else:
         print("✗ Test file does not exist")
-        return False
+        pytest.fail("Test failed")
     
     # Test the delete_files function
     app = QApplication.instance()
@@ -50,16 +51,16 @@ def test_file_deletion():
         # Check if file was deleted
         if not os.path.exists(test_file_path):
             print("✓ File was successfully deleted")
-            return True
+            return
         else:
             print("✗ File still exists after deletion attempt")
-            return False
+            pytest.fail("Test failed")
             
     except Exception as e:
         print(f"✗ Error during deletion: {e}")
         import traceback
         traceback.print_exc()
-        return False
+        pytest.fail("Test failed")
     finally:
         # Clean up if file still exists
         if os.path.exists(test_file_path):
@@ -86,16 +87,16 @@ def test_file_list_item_data():
         
         if retrieved_path == test_path:
             print("✓ QListWidgetItem data storage/retrieval works correctly")
-            return True
+            return
         else:
             print(f"✗ Data mismatch: expected '{test_path}', got '{retrieved_path}'")
-            return False
+            pytest.fail("Test failed")
             
     except Exception as e:
         print(f"✗ Error testing QListWidgetItem: {e}")
         import traceback
         traceback.print_exc()
-        return False
+        pytest.fail("Test failed")
 
 if __name__ == "__main__":
     print("=== File Deletion Test ===")

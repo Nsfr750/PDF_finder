@@ -3,12 +3,13 @@
 Test script to verify that the logger correctly saves logs to the logs/ directory.
 """
 
+import pytest
 import os
 import sys
 from pathlib import Path
 
 # Add the script directory to the path
-sys.path.insert(0, str(Path(__file__).parent / 'script'))
+sys.path.insert(0, str(Path(__file__).parent.parent / 'script'))
 
 from utils.logger import setup_logger, get_logs_dir
 
@@ -24,7 +25,7 @@ def test_logger():
     print(f"Logs directory exists: {logs_dir.exists()}")
     
     # Expected logs directory should be at project root
-    expected_logs_dir = Path(__file__).parent / 'logs'
+    expected_logs_dir = Path(__file__).parent.parent / 'logs'
     print(f"Expected logs directory: {expected_logs_dir}")
     print(f"Expected logs directory absolute path: {expected_logs_dir.absolute()}")
     
@@ -33,7 +34,7 @@ def test_logger():
         print("✓ Logger correctly points to the project root logs/ directory")
     else:
         print("✗ Logger does not point to the expected logs/ directory")
-        return False
+        pytest.fail("Test failed")
     
     # Setup a test logger
     test_logger = setup_logger(name='TestLogger', log_level='INFO')
@@ -54,13 +55,13 @@ def test_logger():
                 print(content[:200] + "..." if len(content) > 200 else content)
         except Exception as e:
             print(f"✗ Error reading log file: {e}")
-            return False
+            pytest.fail("Test failed")
     else:
         print("✗ No log files were created")
-        return False
+        pytest.fail("Test failed")
     
     print("✓ All logger tests passed!")
-    return True
+    return
 
 if __name__ == "__main__":
     success = test_logger()

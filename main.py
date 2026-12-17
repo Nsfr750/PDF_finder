@@ -32,7 +32,7 @@ from PyQt6.QtCore import (
     Qt, QSize, QTimer, QThread, pyqtSignal, pyqtSlot,
     QObject, QEvent, QPoint, QRect, QRectF, QUrl,
     QLocale, QTranslator, QLibraryInfo, QMetaObject, Q_ARG,
-    QMutex, QMutexLocker, QCoreApplication
+    QMutex, QMutexLocker, QCoreApplication, QDateTime
 )
 
 from datetime import datetime
@@ -50,8 +50,6 @@ from script.utils.settings import AppSettings
 from script.utils.logger import get_logger
 from script.UI.settings_dialog import SettingsDialog
 from script.utils.scanner import PDFScanner
-from PyQt6.QtCore import QThread, QObject, QTimer, QMetaObject
-from PyQt6.QtWidgets import QProgressBar, QMessageBox, QDialog
 from script.UI.progress_dialog import ScanProgressDialog
 
 # Set up logger
@@ -644,90 +642,6 @@ class PDFDuplicateFinder(MainWindow):
                 self.tr("Error"),
                 self.tr("Failed to start scan: {}").format(str(e))
             )
-            
-            # Clear the file list
-            if hasattr(self.main_ui, 'file_list'):
-                self.main_ui.file_list.clear()
-            else:
-                # If file_list doesn't exist, log an error and return
-                logger.error("file_list widget not found in main_ui")
-                return
-            
-            # Add duplicates to the file list
-            if duplicates and len(duplicates) > 0:
-                for group_index, duplicate_group in enumerate(duplicates, 1):
-                    if not duplicate_group:  # Skip empty groups
-                        continue
-                        
-                    # Create a group header item
-                    group_item = QListWidgetItem()
-                    group_item.setText(f"{self.tr('Group')} {group_index} - {len(duplicate_group)} {self.tr('duplicates')}")
-                    group_item.setFlags(group_item.flags() & ~Qt.ItemFlag.ItemIsSelectable)  # Make header non-selectable
-                    group_item.setBackground(QColor(240, 240, 240))  # Light gray background for headers
-                    group_item.setFont(QFont("Arial", 10, QFont.Weight.Bold))  # Make header text bold
-                    self.main_ui.file_list.addItem(group_item)
-                    
-                    # Add each file in the duplicate group
-                    for file_info in duplicate_group:
-                        if isinstance(file_info, dict) and 'path' in file_info:
-                            file_item = QListWidgetItem()
-                            file_name = file_info.get('filename', os.path.basename(file_info['path']))
-                            file_size = file_info.get('size', 0)
-                            size_kb = file_size / 1024.0
-                            file_item.setText(f"  • {file_name} ({size_kb:.1f} KB)")
-                            # Store path for activation/double-click handlers
-                            file_item.setData(Qt.ItemDataRole.UserRole, file_info.get('path'))
-                            # Store full info in another role for future features
-                            try:
-                                file_item.setData(Qt.ItemDataRole.UserRole + 1, file_info)
-                            except Exception:
-                                pass
-                            self.main_ui.file_list.addItem(file_item)
-                    
-                    # Add a small space between groups
-                    spacer = QListWidgetItem()
-                    spacer.setFlags(Qt.ItemFlag.NoItemFlags)
-                    spacer.setSizeHint(QSize(0, 5))  # 5 pixels height for spacing
-                    self.main_ui.file_list.addItem(spacer)
-                
-                # Show completion message
-                msg = self.tr("Found %d groups of duplicate files") % len(duplicates)
-                self.main_ui.status_bar.showMessage(msg)
-                progress.setLabelText(msg)
-            else:
-                # No duplicates found
-                msg = self.tr("No duplicate files found")
-                self.main_ui.status_bar.showMessage(msg)
-                progress.setLabelText(msg)
-                # Save empty results for export clarity
-                self.last_scan_duplicates = []
-                
-                # Add a message to the file list
-                no_duplicates_item = QListWidgetItem(self.tr("No duplicate files found in the selected folder."))
-                no_duplicates_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
-                self.main_ui.file_list.addItem(no_duplicates_item)
-            
-            # Show completion for a moment before closing
-            progress.setValue(100)
-            QTimer.singleShot(1000, progress.close)
-            
-        except Exception as e:
-            # Show error message
-            error_msg = self.tr("Failed to scan folder: %s") % str(e)
-            QMessageBox.critical(
-                self,
-                self.tr("Error"),
-                error_msg
-            )
-            
-            # Update status bar
-            self.main_ui.status_bar.showMessage(error_msg)
-            logger.error(f"Error scanning folder: {e}", exc_info=True)
-            
-        finally:
-            # Make sure to close the progress dialog if it's still open
-            if progress.isVisible():
-                progress.close()
 
     def on_export_csv(self):
         """Export the latest scan results to a CSV file."""

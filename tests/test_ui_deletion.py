@@ -2,13 +2,14 @@
 """
 Test script to simulate the UI file deletion workflow.
 """
+import pytest
 import os
 import sys
 import tempfile
 from pathlib import Path
 
 # Add the script directory to the path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'script'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'script'))
 
 from PyQt6.QtWidgets import QApplication, QListWidget, QListWidgetItem, QPushButton, QVBoxLayout, QWidget, QMessageBox
 from PyQt6.QtCore import Qt
@@ -72,7 +73,7 @@ def test_ui_workflow():
             print("✓ All file paths extracted correctly")
         else:
             print(f"✗ Path extraction mismatch: expected {len(test_files)}, got {len(file_paths)}")
-            return False
+            pytest.fail("Test failed")
         
         # Test the deletion function
         from script.utils.delete import delete_files
@@ -90,18 +91,18 @@ def test_ui_workflow():
         remaining_files = [f for f in test_files if os.path.exists(f)]
         if len(remaining_files) == 0:
             print("✓ All files were successfully deleted")
-            return True
+            return
         else:
             print(f"✗ {len(remaining_files)} files still exist after deletion:")
             for f in remaining_files:
                 print(f"  - {f}")
-            return False
+            pytest.fail("Test failed")
             
     except Exception as e:
         print(f"✗ Error during UI workflow test: {e}")
         import traceback
         traceback.print_exc()
-        return False
+        pytest.fail("Test failed")
     finally:
         # Clean up any remaining files
         for file_path in test_files:
@@ -129,7 +130,7 @@ def test_edge_cases():
         print("✓ Empty selection handled correctly")
     else:
         print("✗ Empty selection not handled correctly")
-        return False
+        pytest.fail("Test failed")
     
     # Test 2: Item with no UserRole data
     print("Test 2: Item with no UserRole data")
@@ -143,7 +144,7 @@ def test_edge_cases():
         print("✓ Item with no UserRole data handled correctly")
     else:
         print("✗ Item with no UserRole data not handled correctly")
-        return False
+        pytest.fail("Test failed")
     
     # Test 3: Non-existent file
     print("Test 3: Non-existent file")
@@ -157,9 +158,9 @@ def test_edge_cases():
         print("✓ Non-existent file handled correctly")
     else:
         print(f"✗ Non-existent file not handled correctly: success={success}, failed={failed}")
-        return False
+        pytest.fail("Test failed")
     
-    return True
+    return
 
 if __name__ == "__main__":
     print("=== UI File Deletion Test ===")

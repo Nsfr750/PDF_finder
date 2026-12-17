@@ -148,20 +148,6 @@ class ScanProgressDialog(QDialog):
         logger.debug("Closing progress dialog")
         self.done(QDialog.DialogCode.Accepted)
     
-    def closeEvent(self, event):
-        """Handle the dialog close event."""
-        logger.debug("Progress dialog close event triggered")
-        
-        # Stop the update timer
-        if self._update_timer.isActive():
-            self._update_timer.stop()
-        
-        # Emit the close requested signal if not already emitted
-        self.close_requested.emit()
-        
-        # Accept the close event
-        event.accept()
-    
     def set_scan_complete(self):
         """Switch to show close button when scan is complete."""
         logger.debug("Setting scan complete - showing close button")
@@ -220,11 +206,14 @@ class ScanProgressDialog(QDialog):
         # Cancel the operation if not already cancelled
         if not self._cancelled:
             self.on_cancel()
-            
+
+        # Notify the parent that the dialog is closing
+        self.close_requested.emit()
+
         # Process events to ensure the UI is updated before closing
         from PyQt6.QtCore import QCoreApplication
         QCoreApplication.processEvents()
-        
+
         # Accept the close event
         event.accept()
     

@@ -170,13 +170,21 @@ TRANSLATIONS = {
         "language_manager.language_switch_failed": "切换到{language}失败: {error}",
         
         # Sponsor dialog
-        "sponsor.title": "赞助开发",
+        "sponsor.window_title": "支持开发",
+        "sponsor.title": "支持 PDF Duplicate Finder",
         "sponsor.message": "PDF重复文件查找器是免费的开源软件。\n\n如果您喜欢这个应用程序，请考虑支持其开发。",
-        "sponsor.github_sponsors": "GitHub赞助商",
-        "sponsor.patreon": "Patreon",
-        "sponsor.paypal": "PayPal",
-        "sponsor.monero": "门罗币 (XMR)",
-        "sponsor.close": "关闭",
+        "sponsor.links.github_sponsors": "GitHub Sponsors",
+        "sponsor.links.paypal": "PayPal 捐赠",
+        "sponsor.monero.label": "门罗币：",
+        "sponsor.qr_tooltip": "扫码捐赠 XMR",
+        "sponsor.ways_to_support": "支持方式：",
+        "sponsor.other_ways.title": "其他帮助方式：",
+        "sponsor.other_ways.star": "在以下平台为项目加星",
+        "sponsor.other_ways.report": "报告错误并建议功能",
+        "sponsor.other_ways.share": "分享给可能觉得有用的人",
+        "sponsor.buttons.donate_paypal": "通过 PayPal 捐赠",
+        "sponsor.buttons.copy_monero": "复制门罗币地址",
+        "sponsor.buttons.copied": "已复制！",
         
         # Updates
         "updates.window_title": "软件更新",
@@ -270,7 +278,14 @@ TRANSLATIONS = {
         # Toolbar translation keys (added to fix toolbar translation issues)
         "Cache Manager": "缓存管理器",
         "Manage PDF hash cache settings and operations": "管理PDF哈希缓存设置和操作",
-        "Refresh Language": "刷新语言"
+        "Refresh Language": "刷新语言",
+        # About dialog
+        "about.title": "关于 PDF Duplicate Finder",
+        "about.version": "版本 {version}",
+        "about.description": "用于在计算机上查找和管理重复PDF文件的工具。\n\nPDF Duplicate Finder通过根据内容识别和删除重复的PDF文档来帮助您节省磁盘空间。",
+        "about.system_info": "<b>系统信息:</b>",
+        "about.copyright": "© {year} Nsfr750\n本软件按GPL3许可证授权。",
+        "about.close": "关闭"
     }
 }
 

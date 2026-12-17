@@ -170,13 +170,21 @@ TRANSLATIONS = {
         "language_manager.language_switch_failed": "Échec du passage à {language} : {error}",
         
         # Sponsor dialog
-        "sponsor.title": "Soutenir le développement",
+        "sponsor.window_title": "Soutenir le développement",
+        "sponsor.title": "Soutenez PDF Duplicate Finder",
         "sponsor.message": "PDF Duplicate Finder est un logiciel gratuit et open source.\n\nSi vous aimez cette application, veuillez envisager de soutenir son développement.",
-        "sponsor.github_sponsors": "GitHub Sponsors",
-        "sponsor.patreon": "Patreon",
-        "sponsor.paypal": "PayPal",
-        "sponsor.monero": "Monero (XMR)",
-        "sponsor.close": "Fermer",
+        "sponsor.links.github_sponsors": "GitHub Sponsors",
+        "sponsor.links.paypal": "Don PayPal",
+        "sponsor.monero.label": "Monero :",
+        "sponsor.qr_tooltip": "Scannez pour faire un don en XMR",
+        "sponsor.ways_to_support": "Façons de soutenir :",
+        "sponsor.other_ways.title": "Autres façons d'aider :",
+        "sponsor.other_ways.star": "Mettez une étoile au projet sur",
+        "sponsor.other_ways.report": "Signalez des bugs et suggérez des fonctionnalités",
+        "sponsor.other_ways.share": "Partagez avec d'autres qui pourraient le trouver utile",
+        "sponsor.buttons.donate_paypal": "Faire un don avec PayPal",
+        "sponsor.buttons.copy_monero": "Copier l'adresse Monero",
+        "sponsor.buttons.copied": "Copié !",
         
         # Updates
         "updates.window_title": "Mise à jour du logiciel",
@@ -270,7 +278,14 @@ TRANSLATIONS = {
         # Toolbar translation keys (added to fix toolbar translation issues)
         "Cache Manager": "Gestionnaire de Cache",
         "Manage PDF hash cache settings and operations": "Gérer les paramètres et opérations du cache de hachage PDF",
-        "Refresh Language": "Actualiser la Langue"
+        "Refresh Language": "Actualiser la Langue",
+        # About dialog
+        "about.title": "À propos de PDF Duplicate Finder",
+        "about.version": "Version {version}",
+        "about.description": "Un outil pour trouver et gérer les fichiers PDF en double sur votre ordinateur.\n\nPDF Duplicate Finder vous aide à économiser de l'espace disque en identifiant et en supprimant les documents PDF en double en fonction de leur contenu.",
+        "about.system_info": "<b>Informations système :</b>",
+        "about.copyright": "© {year} Nsfr750\nCe logiciel est sous licence GPL3.",
+        "about.close": "Fermer"
     }
 }
 

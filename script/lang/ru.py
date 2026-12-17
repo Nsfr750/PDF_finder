@@ -170,13 +170,21 @@ TRANSLATIONS = {
     "language_manager.language_switch_failed": "Не удалось переключиться на {language}: {error}",
     
     # Sponsor dialog
-    "sponsor.title": "Поддержать разработку",
+    "sponsor.window_title": "Поддержать разработку",
+    "sponsor.title": "Поддержите PDF Duplicate Finder",
     "sponsor.message": "PDF Duplicate Finder - это бесплатное программное обеспечение с открытым исходным кодом.\n\nЕсли вам нравится это приложение, пожалуйста, рассмотрите возможность поддержки его разработки.",
-    "sponsor.github_sponsors": "GitHub Sponsors",
-    "sponsor.patreon": "Patreon",
-    "sponsor.paypal": "PayPal",
-    "sponsor.monero": "Monero (XMR)",
-    "sponsor.close": "Закрыть",
+    "sponsor.links.github_sponsors": "GitHub Sponsors",
+    "sponsor.links.paypal": "Пожертвование PayPal",
+    "sponsor.monero.label": "Monero:",
+    "sponsor.qr_tooltip": "Сканируйте, чтобы пожертвовать XMR",
+    "sponsor.ways_to_support": "Способы поддержки:",
+    "sponsor.other_ways.title": "Другие способы помочь:",
+    "sponsor.other_ways.star": "Поставьте звезду проекту на",
+    "sponsor.other_ways.report": "Сообщайте об ошибках и предлагайте функции",
+    "sponsor.other_ways.share": "Поделитесь с другими, кому это может быть полезно",
+    "sponsor.buttons.donate_paypal": "Пожертвовать через PayPal",
+    "sponsor.buttons.copy_monero": "Скопировать адрес Monero",
+    "sponsor.buttons.copied": "Скопировано!",
     
     # Updates
     "updates.window_title": "Обновление программного обеспечения",
@@ -270,7 +278,14 @@ TRANSLATIONS = {
     # Toolbar translation keys (added to fix toolbar translation issues)
     "Cache Manager": "Менеджер кэша",
     "Manage PDF hash cache settings and operations": "Управление настройками и операциями кэша хешей PDF",
-    "Refresh Language": "Обновить язык"
+    "Refresh Language": "Обновить язык",
+    # About dialog
+    "about.title": "О программе PDF Duplicate Finder",
+    "about.version": "Версия {version}",
+    "about.description": "Инструмент для поиска и управления дубликатами PDF-файлов на вашем компьютере.\n\nPDF Duplicate Finder помогает сэкономить место на диске, находя и удаляя дубликаты PDF-документов по их содержимому.",
+    "about.system_info": "<b>Информация о системе:</b>",
+    "about.copyright": "© {year} Nsfr750\nЭто программное обеспечение распространяется под лицензией GPL3.",
+    "about.close": "Закрыть"
 }
 }
 

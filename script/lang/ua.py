@@ -170,13 +170,21 @@ TRANSLATIONS = {
     "language_manager.language_switch_failed": "Не вдалося переключитися на {language}: {error}",
     
     # Sponsor dialog
-    "sponsor.title": "Підтримати розробку",
+    "sponsor.window_title": "Підтримати розробку",
+    "sponsor.title": "Підтримайте PDF Duplicate Finder",
     "sponsor.message": "PDF Duplicate Finder - це безкоштовне програмне забезпечення з відкритим вихідним кодом.\n\nЯкщо вам подобається ця програма, будь ласка, розгляньте можливість підтримки її розробки.",
-    "sponsor.github_sponsors": "GitHub Sponsors",
-    "sponsor.patreon": "Patreon",
-    "sponsor.paypal": "PayPal",
-    "sponsor.monero": "Monero (XMR)",
-    "sponsor.close": "Закрити",
+    "sponsor.links.github_sponsors": "GitHub Sponsors",
+    "sponsor.links.paypal": "Пожертвування PayPal",
+    "sponsor.monero.label": "Monero:",
+    "sponsor.qr_tooltip": "Скануйте, щоб пожертвувати XMR",
+    "sponsor.ways_to_support": "Способи підтримки:",
+    "sponsor.other_ways.title": "Інші способи допомогти:",
+    "sponsor.other_ways.star": "Поставте зірку проєкту на",
+    "sponsor.other_ways.report": "Повідомляйте про помилки та пропонуйте функції",
+    "sponsor.other_ways.share": "Поділіться з іншими, кому це може бути корисно",
+    "sponsor.buttons.donate_paypal": "Пожертвувати через PayPal",
+    "sponsor.buttons.copy_monero": "Скопіювати адресу Monero",
+    "sponsor.buttons.copied": "Скопійовано!",
     
     # Updates
     "updates.window_title": "Оновлення програмного забезпечення",
@@ -270,7 +278,14 @@ TRANSLATIONS = {
     # Toolbar translation keys (added to fix toolbar translation issues)
     "Cache Manager": "Менеджер кешу",
     "Manage PDF hash cache settings and operations": "Керування налаштуваннями та операціями кешу хешів PDF",
-    "Refresh Language": "Оновити мову"
+    "Refresh Language": "Оновити мову",
+    # About dialog
+    "about.title": "Про програму PDF Duplicate Finder",
+    "about.version": "Версія {version}",
+    "about.description": "Інструмент для пошуку та керування дублікатами PDF-файлів на вашому комп'ютері.\n\nPDF Duplicate Finder допомагає заощадити місце на диску, знаходячи та видаляючи дублікати PDF-документів за їхнім вмістом.",
+    "about.system_info": "<b>Інформація про систему:</b>",
+    "about.copyright": "© {year} Nsfr750\nЦе програмне забезпечення ліцензовано під ліцензією GPL3.",
+    "about.close": "Закрити"
 }
 }
 

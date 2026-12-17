@@ -170,13 +170,21 @@ TRANSLATIONS = {
         "language_manager.language_switch_failed": "החלפה ל-{language} נכשלה: {error}",
         
         # Sponsor dialog
-        "sponsor.title": "תמיכה בפיתוח",
+        "sponsor.window_title": "תמיכה בפיתוח",
+        "sponsor.title": "תמוך ב-PDF Duplicate Finder",
         "sponsor.message": "מאתר קבצי PDF כפולים הוא תוכנה חינמית בקוד פתוח.\n\nאם אתה אוהב את היישום הזה, אנא שקול לתמוך בפיתוח שלו.",
-        "sponsor.github_sponsors": "GitHub Sponsors",
-        "sponsor.patreon": "Patreon",
-        "sponsor.paypal": "PayPal",
-        "sponsor.monero": "מונרו (XMR)",
-        "sponsor.close": "סגירה",
+        "sponsor.links.github_sponsors": "GitHub Sponsors",
+        "sponsor.links.paypal": "תרומה ב-PayPal",
+        "sponsor.monero.label": "מונרו:",
+        "sponsor.qr_tooltip": "סרוק כדי לתרום XMR",
+        "sponsor.ways_to_support": "דרכים לתמוך:",
+        "sponsor.other_ways.title": "דרכים נוספות לעזור:",
+        "sponsor.other_ways.star": "סמן את הפרויקט בכוכב ב-",
+        "sponsor.other_ways.report": "דווח על באגים והצע תכונות",
+        "sponsor.other_ways.share": "שתף עם אחרים שעשויים למצוא אותו שימושי",
+        "sponsor.buttons.donate_paypal": "תרום עם PayPal",
+        "sponsor.buttons.copy_monero": "העתק כתובת מונרו",
+        "sponsor.buttons.copied": "הועתק!",
         
         # Updates
         "updates.window_title": "עדכון תוכנה",
@@ -270,7 +278,14 @@ TRANSLATIONS = {
         # Toolbar translation keys (added to fix toolbar translation issues)
         "Cache Manager": "מנהל מטמון",
         "Manage PDF hash cache settings and operations": "נהל הגדרות ופעולות של מטמון גיבוב PDF",
-        "Refresh Language": "רענן שפה"
+        "Refresh Language": "רענן שפה",
+        # About dialog
+        "about.title": "אודות PDF Duplicate Finder",
+        "about.version": "גרסה {version}",
+        "about.description": "כלי למציאה וניהול של קבצי PDF כפולים במחשב שלך.\n\nPDF Duplicate Finder עוזר לך לחסוך מקום בדיסק על ידי זיהוי והסרה של מסמכי PDF כפולים על בסיס תוכנם.",
+        "about.system_info": "<b>מידע על המערכת:</b>",
+        "about.copyright": "© {year} Nsfr750\nתוכנה זו מופצת ברישיון GPL3.",
+        "about.close": "סגור"
     }
 }
 

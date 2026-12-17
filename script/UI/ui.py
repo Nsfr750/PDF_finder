@@ -14,6 +14,9 @@ from PyQt6.QtGui import QAction, QIcon
 
 # Import language manager
 from script.lang.lang_manager import SimpleLanguageManager
+from script.utils.logger import get_logger
+
+logger = get_logger('ui')
 
 class MainUI(QWidget):
     """Main UI components for the application."""

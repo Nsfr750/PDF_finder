@@ -170,13 +170,21 @@ TRANSLATIONS = {
         "language_manager.language_switch_failed": "فشل التغيير إلى {language}: {error}",
         
         # Sponsor dialog
-        "sponsor.title": "رعاية التطوير",
+        "sponsor.window_title": "دعم التطوير",
+        "sponsor.title": "دعم PDF Duplicate Finder",
         "sponsor.message": "الباحث عن ملفات PDF المكررة هو برنامج مجاني ومفتوح المصدر.\n\nإذا كنت تحب هذا التطبيق، يرجى النظر في دعم تطويره.",
-        "sponsor.github_sponsors": "رعاة GitHub",
-        "sponsor.patreon": "Patreon",
-        "sponsor.paypal": "PayPal",
-        "sponsor.monero": "مونيرو (XMR)",
-        "sponsor.close": "إغلاق",
+        "sponsor.links.github_sponsors": "رعاة GitHub",
+        "sponsor.links.paypal": "تبرع عبر PayPal",
+        "sponsor.monero.label": "مونيرو:",
+        "sponsor.qr_tooltip": "امسح للتبرع بـ XMR",
+        "sponsor.ways_to_support": "طرق الدعم:",
+        "sponsor.other_ways.title": "طرق أخرى للمساعدة:",
+        "sponsor.other_ways.star": "ضع نجمة على المشروع في",
+        "sponsor.other_ways.report": "الإبلاغ عن الأخطاء واقتراح الميزات",
+        "sponsor.other_ways.share": "شاركه مع الآخرين الذين قد يجدونه مفيدًا",
+        "sponsor.buttons.donate_paypal": "تبرع عبر PayPal",
+        "sponsor.buttons.copy_monero": "نسخ عنوان مونيرو",
+        "sponsor.buttons.copied": "تم النسخ!",
         
         # Updates
         "updates.window_title": "تحديث البرنامج",
@@ -270,7 +278,14 @@ TRANSLATIONS = {
         # Toolbar translation keys (added to fix toolbar translation issues)
         "Cache Manager": "مدير التخزين المؤقت",
         "Manage PDF hash cache settings and operations": "إدارة إعدادات وعمليات التخزين المؤقت لتجزئة PDF",
-        "Refresh Language": "تحديث اللغة"
+        "Refresh Language": "تحديث اللغة",
+        # About dialog
+        "about.title": "حول PDF Duplicate Finder",
+        "about.version": "الإصدار {version}",
+        "about.description": "أداة للعثور على ملفات PDF المكررة وإدارتها على جهاز الكمبيوتر الخاص بك.\n\nيساعدك PDF Duplicate Finder على توفير مساحة على القرص من خلال تحديد وإزالة مستندات PDF المكررة بناءً على محتواها.",
+        "about.system_info": "<b>معلومات النظام:</b>",
+        "about.copyright": "© {year} Nsfr750\nهذا البرنامج مرخص بموجب ترخيص GPL3.",
+        "about.close": "إغلاق"
     }
 }
 

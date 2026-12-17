@@ -95,7 +95,7 @@ class SettingsDialog(QDialog):
         pymupdf_ok = False
         try:
             import importlib
-            importlib.import_module('fitz')
+            importlib.import_module('pymupdf')
             pymupdf_ok = True
         except Exception as e:
             results.append(("PyMuPDF", False, str(e)))

@@ -4,13 +4,14 @@ Test script to verify that the settings.py correctly saves and reads configurati
 in the config/ directory at the project root.
 """
 
+import pytest
 import os
 import sys
 import json
 from pathlib import Path
 
 # Add the script directory to the path
-sys.path.insert(0, str(Path(__file__).parent / 'script'))
+sys.path.insert(0, str(Path(__file__).parent.parent / 'script'))
 
 from utils.settings import AppSettings
 
@@ -27,7 +28,7 @@ def test_settings_config():
     print(f"Settings config path absolute: {settings._config_path.absolute()}")
     
     # Expected config directory should be at project root
-    expected_config_dir = Path(__file__).parent / 'config'
+    expected_config_dir = Path(__file__).parent.parent / 'config'
     expected_settings_file = expected_config_dir / 'settings.json'
     
     print(f"Expected config directory: {expected_config_dir}")
@@ -39,14 +40,14 @@ def test_settings_config():
         print("✓ Settings module correctly points to the project root config/settings.json")
     else:
         print("✗ Settings module does not point to the expected config/settings.json")
-        return False
+        pytest.fail("Test failed")
     
     # Check if the config directory exists
     if expected_config_dir.exists():
         print("✓ Config directory exists")
     else:
         print("✗ Config directory does not exist")
-        return False
+        pytest.fail("Test failed")
     
     # Test setting and getting values
     print("\nTesting setting and getting values...")
@@ -60,7 +61,7 @@ def test_settings_config():
     else:
         print("✗ Simple key-value set/get failed")
         print(f"Expected: test_value, Got: {retrieved_value}")
-        return False
+        pytest.fail("Test failed")
     
     # Test nested key-value
     settings.set('nested.deep.key', 'nested_value')
@@ -71,7 +72,7 @@ def test_settings_config():
     else:
         print("✗ Nested key-value set/get failed")
         print(f"Expected: nested_value, Got: {retrieved_nested}")
-        return False
+        pytest.fail("Test failed")
     
     # Test default value
     default_value = settings.get('nonexistent.key', 'default_value')
@@ -80,7 +81,7 @@ def test_settings_config():
     else:
         print("✗ Default value failed")
         print(f"Expected: default_value, Got: {default_value}")
-        return False
+        pytest.fail("Test failed")
     
     # Test window geometry
     print("\nTesting window geometry...")
@@ -93,7 +94,7 @@ def test_settings_config():
     else:
         print("✗ Window geometry set/get failed")
         print(f"Expected: {test_geometry}, Got: {retrieved_geometry}")
-        return False
+        pytest.fail("Test failed")
     
     # Test window state
     print("\nTesting window state...")
@@ -106,7 +107,7 @@ def test_settings_config():
     else:
         print("✗ Window state set/get failed")
         print(f"Expected: {test_state}, Got: {retrieved_state}")
-        return False
+        pytest.fail("Test failed")
     
     # Test language settings
     print("\nTesting language settings...")
@@ -118,7 +119,7 @@ def test_settings_config():
     else:
         print("✗ Language set/get failed")
         print(f"Expected: it, Got: {retrieved_language}")
-        return False
+        pytest.fail("Test failed")
     
     # Test persistence - check if the file was actually saved
     print("\nTesting persistence...")
@@ -136,20 +137,20 @@ def test_settings_config():
                 print("✓ Test value was saved correctly")
             else:
                 print("✗ Test value was not saved correctly")
-                return False
+                pytest.fail("Test failed")
                 
             if saved_data.get('nested', {}).get('deep', {}).get('key') == 'nested_value':
                 print("✓ Nested test value was saved correctly")
             else:
                 print("✗ Nested test value was not saved correctly")
-                return False
+                pytest.fail("Test failed")
                 
         except Exception as e:
             print(f"✗ Error reading settings file: {e}")
-            return False
+            pytest.fail("Test failed")
     else:
         print("✗ Settings file was not created")
-        return False
+        pytest.fail("Test failed")
     
     # Test loading from a new instance
     print("\nTesting loading from new instance...")
@@ -160,10 +161,10 @@ def test_settings_config():
         print("✓ Values were loaded correctly from new instance")
     else:
         print("✗ Values were not loaded correctly from new instance")
-        return False
+        pytest.fail("Test failed")
     
     print("✓ All settings configuration tests passed!")
-    return True
+    return
 
 if __name__ == "__main__":
     success = test_settings_config()
