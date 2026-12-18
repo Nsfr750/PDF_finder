@@ -62,20 +62,21 @@ def main():
         "--include-package=PyQt6.QtPrintSupport",
         "--include-package=PyQt6.QtSvg",
         "--include-package=PyQt6.QtWidgets",
-        f"--include-data-files={os.path.join(project_root, 'assets', 'icon.ico')}=assets/icon.ico",
-        f"--include-data-files={os.path.join(project_root, 'assets', 'logo.png')}=assets/logo.png",
-        f"--include-data-files={os.path.join(project_root, 'assets', 'version_info.txt')}=assets/version_info.txt",
-        f"--include-data-files={os.path.join(project_root, 'config', 'settings.json')}=config/settings.json",
-        f"--include-data-files={os.path.join(project_root, 'config', 'updates.json')}=config/updates.json",
         f"--include-data-files={os.path.join(project_root, '.data', 'pdf_cache.db')}=.data/pdf_cache.db",
         f"--include-data-dir={os.path.join(project_root, 'assets')}=assets",
         f"--include-data-dir={os.path.join(project_root, 'config')}=config"
     ]
-    
-    # Include language directory as data files
+
+    # Include each language file as a data file. They are loaded via exec() at
+    # runtime, and --include-data-dir silently skips .py files, so they must be
+    # listed individually.
     lang_dir = os.path.join(project_root, 'script', 'lang')
     if os.path.exists(lang_dir):
-        cmd.append(f"--include-data-dir={lang_dir}=script/lang")
+        for lang_file in sorted(os.listdir(lang_dir)):
+            if lang_file.endswith('.py') and lang_file != '__init__.py':
+                cmd.append(
+                    f"--include-data-files={os.path.join(lang_dir, lang_file)}=script/lang/{lang_file}"
+                )
     
     # Add remaining command options
     cmd.extend([
