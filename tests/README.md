@@ -24,16 +24,16 @@ pytest tests/test_import.py -v
 
 ## Test Files
 
-| File | Description |
-|------|-------------|
-| `test_import.py` | Verifies that PyQt6 and all core application modules import correctly |
-| `test_settings.py` | Checks settings/configuration paths and constants |
-| `test_logger.py` | Validates the logging system configuration |
-| `test_updates.py` | Tests the update-check configuration |
-| `test_hash_cache.py` | Tests the hash cache configuration |
+| File                        | Description                                                                  |
+|-----------------------------|------------------------------------------------------------------------------|
+| `test_import.py`            | Verifies that PyQt6 and all core application modules import correctly        |
+| `test_settings.py`          | Checks settings/configuration paths and constants                            |
+| `test_logger.py`            | Validates the logging system configuration                                   |
+| `test_updates.py`           | Tests the update-check configuration                                         |
+| `test_hash_cache.py`        | Tests the hash cache configuration                                           |
 | `test_cache_manager_fix.py` | Verifies translation keys referenced by the cache manager exist in `en`/`it` |
-| `test_deletion.py` | Tests file deletion logic and file list item data |
-| `test_ui_deletion.py` | Tests the UI deletion workflow and edge cases |
+| `test_deletion.py`          | Tests file deletion logic and file list item data                            |
+| `test_ui_deletion.py`       | Tests the UI deletion workflow and edge cases                                |
 
 ## Shared Fixtures (conftest.py)
 
