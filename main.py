@@ -1,5 +1,5 @@
 """
-PDF Duplicate Finder - Main Module
+PDF Duplicate Finder - Main Module 3.1.0
 """
 import os
 import sys
