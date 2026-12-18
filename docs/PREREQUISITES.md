@@ -54,7 +54,7 @@ pip install black flake8 mypy pytest pytest-cov pre-commit
 
 The app supports multiple PDF rendering backends. You can choose your preferred backend in **Settings → PDF Rendering**. Use the **"Test backends"** button to verify availability.
 
-### 1. PyMuPDF (fitz) - **Recommended**
+### 1. PyMuPDF (pymupdf) - **Recommended**
 
 - **Status**: Default and bundled via requirements.txt
 - **Performance**: Fast and reliable
@@ -262,7 +262,6 @@ pytest tests/integration/
 
 - Check the [documentation](docs/) for detailed guides
 - Review existing [issues](https://github.com/Nsfr750/PDF_finder/issues)
-- Join our [Discord community](https://discord.gg/ryqNeuRYjD)
 - Contact the maintainer: [nsfr750@yandex.com](mailto:nsfr750@yandex.com)
 
 ## Version Compatibility
@@ -271,8 +270,8 @@ pytest tests/integration/
 |-----------|-----------------|---------------------|
 | Python | 3.8 | 3.10+ |
 | PyQt6 | 6.0.0 | 6.6.0+ |
-| PyMuPDF | 1.20.0 | 1.23.0+ |
+| PyMuPDF | 1.24.3 | 1.24.3+ |
 | Ghostscript | 9.50 | 10.0+ |
 | Tesseract | 4.0.0 | 5.3.0+ |
 
-*Last Updated: September 2025*
+*Last Updated: December 2026*

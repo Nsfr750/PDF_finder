@@ -3,7 +3,7 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![Version: 3.0.0](https://img.shields.io/badge/version-3.0.0-brightgreen.svg)](https://github.com/Nsfr750/PDF_finder/releases)
+[![Version: 3.1.0](https://img.shields.io/badge/version-3.1.0-brightgreen.svg)](https://github.com/Nsfr750/PDF_finder/releases)
 
 A powerful tool to find and manage duplicate PDF files on your computer. PDF Duplicate Finder helps you identify and remove duplicate PDF documents, saving disk space and organizing your files more efficiently.
 
@@ -22,12 +22,13 @@ A powerful tool to find and manage duplicate PDF files on your computer. PDF Dup
 - ⏱ **Recent Files**: Quick access to recently opened files
 - 🛡️ **Enhanced Stability**: Major bug fixes and improved error handling
 
-## 🆕 What's New in Version 3.0.0
+## 🆕 What's New in Version 3.1.0
 
-- **Complete Codebase Refactoring**: Restructured application with improved organization
-- **Rewritten Translation System**: Better performance and maintainability
-- **Critical Bug Fixes**: Fixed file deletion, UI stability, and signal handling issues
-- **Enhanced Error Handling**: Comprehensive error handling throughout the application
+- **PyMuPDF Migration**: Replaced deprecated `fitz` API with `import pymupdf` (requires PyMuPDF >= 1.24.3)
+- **Full Translation Coverage**: About and Sponsor dialogs now translated in all 12 languages
+- **Critical Bug Fixes**: Resolved NameError crashes, shadowed method definitions, and missing copyright symbol
+- **Working Test Suite**: 13 passing tests, fixed collection errors and modal dialog hangs
+- **Improved Nuitka Build**: Fixed data file handling and added `--low-memory` mode
 - **Maintenance Tools**: Added script for cleaning Python cache files
 
 ## 📦 Installation
@@ -40,17 +41,20 @@ A powerful tool to find and manage duplicate PDF files on your computer. PDF Dup
 ### Quick Install
 
 1. Clone the repository:
+
    ```bash
    git clone https://github.com/Nsfr750/PDF_finder.git
    cd PDF_finder
    ```
 
 2. Install dependencies:
+
    ```bash
    pip install -r requirements.txt
    ```
 
 3. Run the application:
+
    ```bash
    python main.py
    ```
@@ -67,6 +71,7 @@ A powerful tool to find and manage duplicate PDF files on your computer. PDF Dup
 ## 📚 Documentation
 
 For detailed documentation, see the `docs/` directory:
+
 - [User Guide](docs/USER_GUIDE.md) - Comprehensive user documentation
 - [Changelog](docs/CHANGELOG.md) - Version history and changes
 - [Contributing](docs/CONTRIBUTING.md) - How to contribute to the project
@@ -92,7 +97,6 @@ This project is licensed under the GNU General Public License v3.0. See the [LIC
 
 - **GitHub Issues**: [Report bugs or request features](https://github.com/Nsfr750/PDF_finder/issues)
 - **Email**: [nsfr750@yandex.com](mailto:nsfr750@yandex.com)
-- **Discord**: [Join our Discord server](https://discord.gg/ryqNeuRYjD)
 
 ---
 

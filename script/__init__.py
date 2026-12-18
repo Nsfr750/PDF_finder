@@ -15,7 +15,7 @@ from .UI.settings_dialog import SettingsDialog
 from .UI.help import HelpDialog
 
 # Version information
-__version__ = '3.0.0'
+__version__ = '3.1.0'
 __author__ = 'Nsfr750'
 __email__ = 'nsfr750@yandex.com'
 

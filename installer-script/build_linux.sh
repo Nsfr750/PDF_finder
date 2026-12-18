@@ -20,7 +20,7 @@ echo "Using Python command: $PYTHON_CMD"
 VERSION=$(cd "$PROJECT_ROOT" && $PYTHON_CMD -c "import sys; sys.path.insert(0, 'script/utils'); from version import __version__; print(__version__)")
 if [ $? -ne 0 ]; then
     echo "Warning: Could not read version from version.py, using default"
-    VERSION="3.0.0"
+    VERSION="3.1.0"
 fi
 
 OUTPUT_NAME="PDF-Finder_$VERSION-linux"

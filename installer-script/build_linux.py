@@ -70,7 +70,7 @@ def get_version(project_root, python_cmd):
         return result.stdout.strip()
     except subprocess.CalledProcessError:
         print("Warning: Could not read version from version.py, using default")
-        return "3.0.0"
+        return "3.1.0"
 
 def check_nuitka(python_cmd):
     """Check if Nuitka is available."""

@@ -4,7 +4,7 @@ This document provides an overview of the PDF Duplicate Finder project structure
 
 ## Root Directory Structure
 
-```
+```text
 PDF_finder/
 ├── main.py                     # Application entry point
 ├── requirements.txt            # Python dependencies
@@ -24,7 +24,7 @@ PDF_finder/
 
 The `script/` directory contains all the core application logic:
 
-```
+```text
 script/
 ├── __init__.py                     # Package initialization
 ├── UI/                             # User interface components
@@ -72,7 +72,7 @@ script/
 
 ### Language System (script/lang/)
 
-```
+```text
 script/lang/
 ├── __init__.py                     # Language package initialization
 ├── lang_manager.py                 # Enhanced language management system
@@ -89,11 +89,10 @@ script/lang/
 ├── zh.py                           # Chinese language translations
 └── he.py                           # Hebrew language translations
     
-```
-
+```text
 ## Static Assets (assets/)
 
-```
+```text
 assets/
 ├── icon.ico                        # Application icon (Windows)
 ├── icon.png                        # Application icon (PNG format)
@@ -105,7 +104,7 @@ assets/
 
 ## Configuration Files (config/)
 
-```
+```text
 config/
 ├── settings.json                   # Application settings
 └── updates.json                    # Update configuration
@@ -130,7 +129,7 @@ config/
 
 ## Testing
 
-```
+```text
 tests/
 ├── test_import.py                  # Import validation tests
 ├── test_cache_manager_fix.py       # Cache manager tests
@@ -141,42 +140,50 @@ tests/
 ## Key Architectural Components
 
 ### 1. Application Core
+
 - **main.py**: Entry point that initializes the application, sets up logging, and starts the main window
 - **main_window.py**: Main application window that coordinates all UI components and business logic
 
 ### 2. User Interface
+
 - **ui.py**: Core UI components including file lists, duplicate trees, and status displays
 - **menu.py**: Menu system with actions and shortcuts
 - **toolbar.py**: Toolbar with quick access buttons
 - **progress_dialog.py**: Progress tracking for long operations
 
 ### 3. PDF Processing
+
 - **scanner.py**: Main scanning engine for finding duplicates
 - **pdf_utils.py**: PDF file manipulation utilities
 - **pdf_comparator.py**: PDF comparison algorithms
 - **pdf_comparison.py**: Advanced comparison logic
 
 ### 4. Performance Optimization
+
 - **cache_manager.py**: Manages scanning cache for performance
 - **hash_cache.py**: Hash-based caching system
 - **advanced_scanner.py**: Optimized scanning algorithms
 
 ### 5. Internationalization
+
 - **script/lang/lang_manager.py**: Enhanced language management system
 - **script/lang/translations.py**: Translation data as Python module
 - **12 languages supported**: English, Italian, Spanish, French, German, Portuguese, Russian, Ukrainian, Japanese, Chinese, Arabic, Hebrew
 
 ### 6. Configuration and Settings
+
 - **settings.py**: Settings management
 - **settings_dialog.py**: Settings UI
 - **config/**: Configuration files
 
 ### 7. File Operations
+
 - **delete.py**: Safe file deletion with recycle bin integration
 - **recents.py**: Recent files management
 - **drag_drop.py**: Drag and drop functionality
 
 ### 8. Help and Support
+
 - **help.py**: Help system and documentation
 - **about.py**: About dialog with version and author information
 - **sponsor.py**: Sponsor information
@@ -192,21 +199,24 @@ tests/
 ## Build Process
 
 ### Nuitka Build
+
 1. Clean previous builds (`dist-nuitka/`)
-2. Read version information from `script/version.py`
+2. Read version information from `script/utils/version.py`
 3. Compile Python code to standalone executable
 4. Include data files (assets, config, lang)
 5. Package with Windows icon and metadata
-6. Output to `dist/PDF-Finder_3.0.0.exe`
+6. Output to `dist/PDF-Finder_3.1.0.exe`
 
-### PyPI Publishing
+### PyPI Publishing Process
+
 1. Validate project structure and requirements
 2. Clean build artifacts
 3. Build package using `python -m build`
 4. Validate package with `twine check`
 5. Upload to PyPI (test or production)
 
-### Windows Installer
+### Windows Installer Process
+
 1. Check for built executable
 2. Copy executable and resources
 3. Create start menu shortcuts
@@ -216,6 +226,7 @@ tests/
 ## Dependencies
 
 Key Python packages used:
+
 - **PyQt6**: GUI framework
 - **PyMuPDF**: PDF processing
 - **tqdm**: Progress bars
@@ -236,6 +247,6 @@ Key Python packages used:
 5. **Testing**: Write tests for new functionality in the `tests/` directory
 6. **Documentation**: Update documentation for new features in the `docs/` directory
 7. **Import Structure**: Use proper relative imports within packages (e.g., `from .utils.scanner import PDFScanner`)
-8. **Version Management**: Update version information in `script/version.py` following Semantic Versioning 2.0.0
+8. **Version Management**: Update version information in `script/utils/version.py` following Semantic Versioning 2.0.0
 
 This structure ensures maintainability, scalability, and proper separation of concerns for the PDF Duplicate Finder application.

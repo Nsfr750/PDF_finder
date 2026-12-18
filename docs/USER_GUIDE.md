@@ -1,4 +1,4 @@
-# PDF Duplicate Finder - User Guide v3.0.0
+# PDF Duplicate Finder - User Guide v3.1.0
 
 ## Table of Contents
 
@@ -18,9 +18,9 @@
 
 ## Introduction
 
-PDF Duplicate Finder is a powerful desktop application designed to help you find and manage duplicate PDF files on your computer. With version 3.0.0, the application has been completely rewritten with enhanced performance, improved user interface, and comprehensive multi-language support.
+PDF Duplicate Finder is a powerful desktop application designed to help you find and manage duplicate PDF files on your computer. With version 3.1.0, the application has been completely rewritten with enhanced performance, improved user interface, and comprehensive multi-language support.
 
-### Key Features in v3.0.0
+### Key Features in v3.1.0
 
 - **Multi-language Support**: 12 languages available with instant switching
 - **Enhanced Performance**: Faster scanning and improved memory management
@@ -45,7 +45,7 @@ PDF Duplicate Finder is a powerful desktop application designed to help you find
 
 1. **Download the Application**
    - Visit the [GitHub Releases page](https://github.com/Nsfr750/PDF_finder/releases)
-   - Download the latest version (3.0.0 or higher)
+   - Download the latest version (3.1.0 or higher)
 
 2. **Install Dependencies**
    ```bash
@@ -274,7 +274,7 @@ Select multiple duplicate groups and perform batch operations:
 
 ### Available Languages
 
-Version 3.0.0 supports 12 languages:
+Version 3.1.0 supports 12 languages:
 
 - **English** (Default)
 - **Italiano** (Italian)
@@ -494,7 +494,6 @@ class CustomComparison(ComparisonEngine):
 
 - **Documentation**: [GitHub Wiki](https://github.com/Nsfr750/PDF_finder/wiki)
 - **Issues**: [GitHub Issues](https://github.com/Nsfr750/PDF_finder/issues)
-- **Discord**: [Community Support](https://discord.gg/ryqNeuRYjD)
 
 #### Contact Support
 
@@ -575,7 +574,6 @@ A: Download the latest version from GitHub releases and replace the old files.
 ### Community
 
 - [GitHub Repository](https://github.com/Nsfr750/PDF_finder)
-- [Discord Community](https://discord.gg/ryqNeuRYjD)
 - [Issue Tracker](https://github.com/Nsfr750/PDF_finder/issues)
 
 ### Support
@@ -587,4 +585,4 @@ A: Download the latest version from GitHub releases and replace the old files.
 ---
 
 *Last Updated: September 2025*
-*Version: 3.0.0*
+*Version: 3.1.0*

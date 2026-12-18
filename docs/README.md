@@ -3,7 +3,7 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![Version: 3.0.0](https://img.shields.io/badge/version-3.0.0-brightgreen.svg)](https://github.com/Nsfr750/PDF_finder/releases)
+[![Version: 3.1.0](https://img.shields.io/badge/version-3.1.0-brightgreen.svg)](https://github.com/Nsfr750/PDF_finder/releases)
 
 A powerful tool to find and manage duplicate PDF files on your computer. PDF Duplicate Finder helps you identify and remove duplicate PDF documents, saving disk space and organizing your files more efficiently.
 
@@ -27,42 +27,23 @@ A powerful tool to find and manage duplicate PDF files on your computer. PDF Dup
 - 🐛 **Enhanced Stability**: Major bug fixes including duplicate tree population, PDF viewer issues, signal handling improvements, and file deletion functionality
 - 🗂️ **Improved Code Organization**: Restructured codebase with better separation of concerns (UI, utils, lang modules)
 - 🛡️ **Better Error Handling**: Comprehensive error handling and graceful degradation
-- 🧹 **Maintenance Tools**: Built-in script for cleaning Python cache files (__pycache__ directories and .pyc files)
+- 🧹 **Maintenance Tools**: Built-in script for cleaning Python cache files (`__pycache__` directories and .pyc files)
 
-## 🆕 What's New in Version 3.0.0
+## 🆕 What's New in Version 3.1.0
 
 ### Major Improvements
 
-- **Complete Codebase Refactoring**: Restructured the entire application with improved organization:
-  - Moved all UI components to `script/UI/` subdirectory
-  - Consolidated utility scripts in `script/utils/`
-  - Organized language management in `script/lang/`
-  - Updated all import statements for better maintainability
-
-- **Completely Rewritten Translation System**: Migrated from JSON files to Python modules for better performance, maintainability, and error handling
-  - Fixed path resolution issues in language manager
-  - Enhanced translation loading with proper error handling
-  - Support for 12 languages: English, Italian, German, French, Spanish, Portuguese, Russian, Ukrainian, Hebrew, Arabic, Japanese, Chinese
-
-- **Critical Bug Fixes**: Resolved major issues that were affecting user experience and application stability
-- **Enhanced UI Stability**: Fixed toolbar shifting, duplicate signal connections, and tree population issues
-- **Improved Error Handling**: Better handling of QPainter errors and system-level Qt issues
+- **PyMuPDF Migration**: Replaced the deprecated `fitz` API with `import pymupdf` throughout the codebase (requires PyMuPDF >= 1.24.3)
+- **Complete Translation Coverage**: The About and Sponsor dialogs are now fully translated in all 12 supported languages (previously only English and Italian had these strings)
+- **Fixed Copyright Symbol**: Restored the missing © sign in the copyright text
 
 ### Key Bug Fixes
 
-- **Fixed Duplicates Tree Population**: Resolved issue where size, modified, and similarity columns were not being populated correctly
-- **Fixed PDF Viewer Double-Click Bug**: Eliminated problem where double-clicking opened 3 PDF viewers instead of 1
-- **Fixed Toolbar Shifting**: Resolved UI layout issues during language changes
-- **Fixed Translation System**: Eliminated "Translation key not found" errors and improved language switching
-- **Fixed Signal Handling**: Resolved duplicate signal connections that were causing multiple handler executions
-- **Fixed Import Structure**: Resolved all ModuleNotFoundError issues after code reorganization
-- **Fixed File Deletion**: Resolved critical issue where file deletion functionality was not working correctly due to method overriding conflicts
-  - Removed duplicate on_delete_selected method from main.py that was overriding the correct implementation
-  - Fixed UI update logic to properly remove only files that were actually deleted
-  - Added detailed logging for deletion operations and UI updates
-- **Added Maintenance Script**: Created clean_pycache.py script for easy cleanup of Python cache files (__pycache__ directories and .pyc files)
-  - Script supports dry-run mode, verbose output, and selective cleaning
-  - Helps maintain clean project structure and reduce disk usage
+- **Fixed Crashes**: Resolved `NameError` bugs in `main.py` (missing `QDateTime`, dead code in `scan_folder`), `ui.py` (missing `logger`) and `cache_manager.py` (missing `Path`)
+- **Fixed Shadowed Methods**: Removed duplicated method definitions in `menu.py`, `settings.py` and `progress_dialog.py`
+- **Fixed Test Suite**: Tests now run correctly under pytest (13 passing) — fixed broken `sys.path` inserts, modal dialog hangs, and `send2trash` COM errors
+- **Fixed Nuitka Build**: Removed duplicate data file warnings, language `.py` files are now bundled correctly, added `--low-memory` to prevent compiler out-of-memory failures
+- **Removed Dead Code**: Deleted unused modules `gest_scan.py`, `advanced_scan.py`, `advanced_scanner.py`
 
 ## 📦 Installation
 
@@ -71,7 +52,7 @@ A powerful tool to find and manage duplicate PDF files on your computer. PDF Dup
 - Python 3.8 or higher
 - pip (Python package manager)
 - Optional backends for PDF rendering (Auto falls back safely):
-  - PyMuPDF (fitz) — default and bundled via requirements
+  - PyMuPDF (pymupdf) — default and bundled via requirements
   - Ghostscript (for Wand) — install Ghostscript and set its executable path in Settings
 
 See [PREREQUISITES.md](PREREQUISITES.md) for platform-specific setup.
@@ -128,7 +109,7 @@ The application uses advanced text extraction and comparison algorithms to ident
 
 ### Multi-language Support
 
-Version 3.0.0 introduces comprehensive multi-language support with:
+Version 3.x provides comprehensive multi-language support with:
 
 - **12 Supported Languages**: English, Italian, German, French, Spanish, Portuguese, Russian, Ukrainian, Hebrew, Arabic, Japanese, Chinese
 - **Instant Language Switching**: Change languages without restarting the application
@@ -147,7 +128,7 @@ The completely redesigned interface offers:
 
 ### Performance Optimizations
 
-Significant performance improvements in version 3.0.0:
+Significant performance improvements since version 3.0.0:
 
 - **Faster Scanning**: Optimized algorithms for quicker duplicate detection
 - **Memory Efficiency**: Better memory management for large PDF collections
@@ -187,7 +168,6 @@ This project is licensed under the GNU General Public License v3.0. See the [LIC
 - **GitHub Issues**: [Report bugs or request features](https://github.com/Nsfr750/PDF_finder/issues)
 - **Discussions**: [Join our community discussions](https://github.com/Nsfr750/PDF_finder/discussions)
 - **Email**: [nsfr750@yandex.com](mailto:nsfr750@yandex.com)
-- **Discord**: [Join our Discord server](https://discord.gg/ryqNeuRYjD)
 
 ---
 

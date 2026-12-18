@@ -10,8 +10,8 @@ assume_yes_for_downloads = true
 # Target
 company_name = "PDFDuplicateFinder"
 product_name = "PDF Duplicate Finder"
-file_version = "3.0.0"
-product_version = "3.0.0"
+file_version = "3.1.0"
+product_version = "3.1.0"
 file_description = "A tool to find and manage duplicate PDF files."
 
 # Windows specifics

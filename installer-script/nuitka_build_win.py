@@ -32,8 +32,8 @@ def main():
     except Exception as e:
         print(f"Warning: Could not read version: {e}")
         # Fallback to default version
-        version_str = "3.0.0"
-        display_version = "3.0.0"
+        version_str = "3.1.0"
+        display_version = "3.1.0"
     
     print(f"Building version: {display_version} (using build version: {version_str})")
     
@@ -44,7 +44,7 @@ def main():
         "--standalone",
         "--onefile",
         f"--output-dir={os.path.join(project_root, 'dist')}",
-        "--output-filename=PDF-Finder_3.0.0",
+        f"--output-filename=PDF-Finder_{display_version}",
         f"--windows-icon-from-ico={os.path.join(project_root, 'assets', 'icon.ico')}",
         "--company-name=Tuxxle",
         "--product-name=PDF Duplicate Finder",
@@ -85,6 +85,7 @@ def main():
         "--nofollow-import-to=scipy",
         "--nofollow-import-to=skimage",
         "--nofollow-import-to=PIL",
+        "--low-memory",
         "--remove-output",
         "--assume-yes-for-downloads",
         "--windows-console-mode=disable",

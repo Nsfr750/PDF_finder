@@ -5,6 +5,34 @@ All notable changes to PDF Duplicate Finder will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2026-12-18
+
+### Added in 3.1.0
+
+- **Complete Translation Coverage for About and Sponsor Dialogs**
+  - Added the full `about.*` translation section to all 12 supported languages (previously only English and Italian had it)
+  - Added the complete `sponsor.*` key set (`sponsor.window_title`, `sponsor.links.*`, `sponsor.qr_tooltip`, `sponsor.ways_to_support`, `sponsor.other_ways.*`, `sponsor.buttons.*`) to all 12 languages
+  - Added `sponsor.buttons.copied` to English and Italian
+
+### Fixed in 3.1.0
+
+- **PyMuPDF Deprecation**: Migrated all `import fitz` usages to `import pymupdf` (eliminates the `FutureWarning`); minimum requirement is now `PyMuPDF>=1.24.3`
+- **Copyright Symbol**: Restored the missing © sign in the `about.copyright` translations (English and Italian)
+- **Crashes / NameError**:
+  - `main.py`: added missing `QDateTime` import and removed dead code after `except` in `scan_folder` that referenced undefined `duplicates`/`progress`
+  - `ui.py`: added missing `logger`
+  - `cache_manager.py`: added missing `Path` import
+  - `gest_scan.py`/`advanced_scan.py`: fixed stale imports (`app_qt.pdf_utils`, missing `FilterDialog`/`QTimer`)
+- **Shadowed Methods**: removed duplicated `retranslate_ui`/`on_language_changed` (menu.py), `get_language` (settings.py), and `closeEvent` (progress_dialog.py); `closeEvent` now also emits `close_requested`
+- **About Dialog Retranslation**: `retranslate_ui` now updates the copyright label via a direct reference instead of matching English text
+- **Test Suite**: fixed `sys.path` inserts pointing to a nonexistent directory, rewritten `test_import.py` (it crashed pytest with `sys.exit`), fixed stale `script.simple_translations` import, converted boolean returns to real assertions, added `conftest.py` to auto-accept dialogs and stub `send2trash` (fixes modal hangs and COM errors)
+- **Nuitka Build Script**: removed duplicate data file includes, added per-file `.py` inclusion for `script/lang` (data dirs skip Python files), added `--low-memory` to avoid C compiler out-of-memory failures
+- **Dead Code**: removed unused modules `gest_scan.py`, `advanced_scan.py`, `advanced_scanner.py`
+
+### Changed in 3.1.0
+
+- Build output filename is now generated dynamically from the version (`PDF-Finder_{version}`)
+
 ## [3.0.0] - 2025-09-25
 
 ### Added in 3.0.0
@@ -50,7 +78,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - Resolved problem where _update_duplicates_list method was trying to populate non-existent 'duplicates_list' (QListWidget)
     - Fixed by properly using 'duplicates_tree' (QTreeWidget) defined in ui.py
     - Removed duplicate standalone _update_duplicates_list function outside MainWindow class
-    - Added proper initialization of self.duplicate_groups = [] in MainWindow __init__ method
+    - Added proper initialization of self.duplicate_groups = [] in MainWindow `__init__` method
     - Updated method to call self.main_ui.update_duplicates_tree(self.duplicate_groups) correctly
 
   - Fixed critical bug where double-clicking a result file opened 3 PDF viewers instead of 1
@@ -61,7 +89,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
   - Fixed toolbar shifting issue when changing languages
     - Resolved problem where _build_toolbar() method added new spacer widgets without removing previous ones
-    - Added self.spacer_widget = None to track spacer widget in __init__ method
+    - Added self.spacer_widget = None to track spacer widget in `__init__` method
     - Modified _build_toolbar() to properly remove existing spacer widget before creating new one
     - Used removeWidget() and deleteLater() to properly clean up old spacer widgets
 
@@ -98,7 +126,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added maintenance script for cleaning Python cache files
     - Created script/clean_pycache.py with comprehensive cleanup functionality
     - Script supports dry-run mode, verbose output, and selective cleaning
-    - Can clean __pycache__ directories, .pyc files, and .pyo files
+    - Can clean `__pycache__` directories, .pyc files, and .pyo files
     - Includes command-line interface with multiple options and help documentation
     - Helps maintain clean project structure and reduce disk usage
 

@@ -123,7 +123,7 @@ This project and everyone participating in it is governed by our [Code of Conduc
 
 ### Translation System
 
-PDF Duplicate Finder uses a Python module-based translation system (as of v3.0.0):
+PDF Duplicate Finder uses a Python module-based translation system (as of v3.1.0):
 
 - **Translation Files**: Located in `script/lang/`
 - **Language Manager**: `script/lang/lang_manager.py` contains the SimpleLanguageManager class
@@ -312,7 +312,6 @@ By contributing to PDF Duplicate Finder, you agree that your contributions will 
 
 - Check the [documentation](docs/) for detailed information
 - Review existing [issues](https://github.com/Nsfr750/PDF_finder/issues) for similar problems
-- Join our [Discord community](https://discord.gg/ryqNeuRYjD) for discussions
 - Contact the maintainer at [nsfr750@yandex.com](mailto:nsfr750@yandex.com)
 
-Thank you for contributing to PDF Duplicate Finder! 🎉
+Thank you for contributing to PDF Duplicate Finder

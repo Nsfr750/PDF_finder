@@ -17,7 +17,6 @@
 !define UPDATE_URL "${WEBSITE}/releases/latest"
 !define HELP_URL "${WEBSITE}/wiki"
 !define SUPPORT_EMAIL "nsfr750@yandex.com"
-!define DISCORD_URL "https://discord.gg/ryqNeuRYjD"
 
 ; --------------------------------
 ; Version Info for the installer

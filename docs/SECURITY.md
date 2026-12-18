@@ -4,14 +4,14 @@
 
 This section outlines the security support status for different versions of PDF Duplicate Finder.
 
-| Version | Supported | Security Updates |
-|---------|-----------|------------------|
-| 3.0.x   | ✅ Yes    | Yes              |
-| 2.12.x  | ⚠️ Limited | Critical only    |
-| 2.11.x  | ❌ No     | No               |
-| < 2.11  | ❌ No     | No               |
+| Version | Supported  | Security Updates |
+|---------|------------|------------------|
+| 3.1.x   | ✅ Yes     | Yes              |
+| 3.0.x   | ⚠️ Limited | Critical only    |
+| 2.12.x  | ❌ No      | No               |
+| < 2.12  | ❌ No      | No               |
 
-**Note**: Only the latest major version (3.0.x) receives full security support. Version 2.12.x may receive critical security updates on a case-by-case basis.
+**Note**: Only the latest version (3.1.x) receives full security support. Version 3.0.x may receive critical security updates on a case-by-case basis.
 
 ## Reporting a Vulnerability
 
@@ -153,12 +153,12 @@ The following are considered out of scope for this security policy:
 
 We use the following severity levels for security vulnerabilities:
 
-| Level | Description | Response Time |
-|-------|-------------|---------------|
-| **Critical** | High risk of system compromise, data loss, or service disruption | 24-48 hours |
-| **High** | Significant security impact with potential for data exposure | 3-7 days |
-| **Medium** | Moderate security impact with limited exploitation potential | 1-2 weeks |
-| **Low** | Minor security issues with minimal impact | 1 month |
+| Level        | Description                                                      | Response Time |
+|--------------|------------------------------------------------------------------|---------------|
+| **Critical** | High risk of system compromise, data loss, or service disruption | 24-48 hours   |
+| **High**     | Significant security impact with potential for data exposure     | 3-7 days      |
+| **Medium**   | Moderate security impact with limited exploitation potential     | 1-2 weeks     |
+| **Low**      | Minor security issues with minimal impact                        | 1 month       |
 
 ### Response Timeline
 
@@ -198,12 +198,9 @@ For security-related inquiries:
 
 - **Security Reports**: [nsfr750@yandex.com](mailto:nsfr750@yandex.com)
 - **GitHub Security**: [GitHub Security Advisories](https://github.com/Nsfr750/PDF_finder/security/advisories)
-- **Discord**: [Join our Discord community](https://discord.gg/ryqNeuRYjD) for general discussions
 
 ## Legal Disclaimer
 
 This security policy is provided "as is" without warranty of any kind. We reserve the right to modify this policy at any time without notice. While we strive to address all security vulnerabilities promptly, we cannot guarantee specific response times or outcomes.
 
 ---
-
-*Last Updated: September 2025*

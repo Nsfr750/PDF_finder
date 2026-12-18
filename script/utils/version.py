@@ -3,7 +3,7 @@ Version information for PDF Duplicate Finder.
 """
 
 # Version as a tuple (major, minor, patch)
-VERSION = (3, 0, 0)
+VERSION = (3, 1, 0)
 
 # String version
 __version__ = ".".join(map(str, VERSION))
@@ -17,7 +17,7 @@ __license__ = "GPL-3.0"
 
 # Build information
 __build__ = ""
-__date__ = "2025-09-25"
+__date__ = "2026-12-18"
 
 # Version description
 __description__ = "A tool to find and manage duplicate PDF files on your computer."
@@ -36,6 +36,25 @@ __requires__ = [
 
 # Changelog
 __changelog__ = """
+## [3.1.0] - 2026-12-18
+### Added
+- Complete `about.*` translation section for all 12 supported languages (was only en/it)
+- Complete `sponsor.*` translation keys for all 12 supported languages
+
+### Fixed
+- Migrated deprecated `fitz` imports to `pymupdf` (requires PyMuPDF>=1.24.3)
+- Restored missing © symbol in `about.copyright` translations (en, it)
+- Fixed NameError in main.py: missing `QDateTime` import and dead code after `except` in `scan_folder`
+- Fixed undefined `logger` in ui.py and undefined `Path` in cache_manager.py
+- Fixed stale `app_qt.pdf_utils` import in gest_scan.py
+- Removed shadowed duplicate method definitions (menu.py, settings.py, progress_dialog.py)
+- Fixed test suite: wrong `sys.path` inserts, modal dialogs blocking pytest, send2trash COM errors
+- Fixed Nuitka build: removed duplicate data files, include .py language files as data, added --low-memory
+- Removed dead code: gest_scan.py, advanced_scan.py, advanced_scanner.py
+
+### Changed
+- `AboutDialog.retranslate_ui` now uses a direct label reference instead of text matching
+
 ## [3.0.0] - 2025-09-25
 ### Added
 - Complete codebase refactoring and reorganization with improved separation of concerns
@@ -141,6 +160,20 @@ def get_version_info():
 def get_version_history():
     """Return the version history."""
     return [
+        {
+            "version": "3.1.0",
+            "date": "2026-12-18",
+            "changes": [
+                "Migrated deprecated fitz imports to pymupdf (requires PyMuPDF>=1.24.3)",
+                "Restored missing © symbol in about.copyright translations",
+                "Added complete about.* and sponsor.* translation sections for all 12 languages",
+                "Fixed NameError crashes in main.py, ui.py, cache_manager.py",
+                "Removed shadowed duplicate method definitions",
+                "Fixed test suite collection errors and modal dialog hangs",
+                "Fixed Nuitka build script data file handling and added --low-memory",
+                "Removed dead code modules (gest_scan, advanced_scan, advanced_scanner)"
+            ]
+        },
         {
             "version": "3.0.0",
             "date": "2025-09-21",

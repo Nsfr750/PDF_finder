@@ -1,5 +1,41 @@
 # 📋 PDF Duplicate Finder - To Do List
 
+## ✅ Completed in v3.1.0 (December 2026)
+
+### 🎉 Maintenance Release - Bug Fixes and Translation Coverage
+
+- [x] **PyMuPDF Migration**
+  - [x] Replace deprecated `fitz` API with `import pymupdf` throughout the codebase
+  - [x] Update minimum requirement to `PyMuPDF>=1.24.3`
+  - [x] Update Nuitka config to include `pymupdf` package
+
+- [x] **Complete Translation Coverage**
+  - [x] Add full `about.*` section to all 12 supported languages
+  - [x] Add complete `sponsor.*` key set to all 12 supported languages
+  - [x] Restore missing © symbol in `about.copyright` translations
+  - [x] Add `sponsor.buttons.copied` to English and Italian
+
+- [x] **Bug Fixes**
+  - [x] Fix `NameError` crashes in `main.py` (`QDateTime`), `ui.py` (`logger`), `cache_manager.py` (`Path`)
+  - [x] Remove dead code after `except` in `scan_folder` referencing undefined variables
+  - [x] Remove shadowed duplicate method definitions (menu.py, settings.py, progress_dialog.py)
+  - [x] Fix About dialog retranslation to use direct label reference
+
+- [x] **Test Suite Repairs**
+  - [x] Fix `sys.path` inserts pointing to nonexistent `tests/script` directory
+  - [x] Rewrite `test_import.py` (was crashing pytest with `sys.exit`)
+  - [x] Convert boolean returns to real assertions
+  - [x] Add `conftest.py` to auto-accept dialogs and stub `send2trash`
+
+- [x] **Build Improvements**
+  - [x] Remove duplicate data file includes in Nuitka build script
+  - [x] Include `.py` language files as individual data files
+  - [x] Add `--low-memory` to prevent C compiler out-of-memory failures
+  - [x] Make output filename dynamic based on version
+
+- [x] **Code Cleanup**
+  - [x] Remove dead modules: `gest_scan.py`, `advanced_scan.py`, `advanced_scanner.py`
+
 ## ✅ Completed in v3.0.0 (September 2025)
 
 ### 🎉 Major Release - Critical Bug Fixes and System Improvements
@@ -83,7 +119,7 @@
 
 ## 🔄 Planned for Future Versions
 
-### 🚀 Version 3.1.0 (Q4 2025)
+### 🚀 Version 3.2.0 (deferred from 3.1.0)
 
 #### High Priority Features
 
@@ -106,7 +142,7 @@
   - [ ] Implement file preview thumbnails in the file list
   - [ ] Implement file tagging and categorization system
 
-### 🎯 Version 3.2.0 (Q1 2026)
+### 🎯 Version 3.3.0
 
 #### Reporting and Analytics
 
@@ -124,7 +160,7 @@
   - [ ] Implement watch folders for automatic duplicate detection
   - [ ] Add command-line interface for batch operations
 
-### 🔧 Version 3.3.0 (Q2 2026)
+### 🔧 Version 3.4.0
 
 #### Platform Enhancements
 
@@ -165,6 +201,7 @@
 ## 💡 Ideas for Future Consideration
 
 ### Nice-to-Have Features
+
 - [ ] Integration with document management systems
 - [ ] Advanced file metadata comparison
 - [ ] Integration with version control systems for document tracking
@@ -199,5 +236,3 @@
   - Patch versions (3.x.x) are for bug fixes and minor updates
 
 - **Contributions Welcome**: If you'd like to work on any of these items, please check the [CONTRIBUTING.md](CONTRIBUTING.md) file for guidelines on how to contribute.
-
-*Last Updated: September 2025*
