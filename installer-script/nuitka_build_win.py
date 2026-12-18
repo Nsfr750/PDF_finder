@@ -78,6 +78,27 @@ def main():
                     f"--include-data-files={os.path.join(lang_dir, lang_file)}=script/lang/{lang_file}"
                 )
     
+    # pymupdf/mupdf.py is a ~70k-line SWIG wrapper; the C file Nuitka generates
+    # from it makes cc1 run out of memory. Exclude it from compilation and ship
+    # the source file instead (standard FileFinder imports it at runtime), and
+    # force-include its native dependencies that were previously discovered by
+    # following that import.
+    import importlib.util
+    pymupdf_spec = importlib.util.find_spec("pymupdf")
+    if pymupdf_spec and pymupdf_spec.submodule_search_locations:
+        pymupdf_dir = pymupdf_spec.submodule_search_locations[0]
+        cmd.extend([
+            "--nofollow-import-to=pymupdf.mupdf",
+            # Shipped at dist root: pymupdf/__init__.py falls back to
+            # "import mupdf", and mupdf.py then falls back to "import _mupdf",
+            # both resolved as top-level modules from the dist directory.
+            f"--include-data-files={os.path.join(pymupdf_dir, 'mupdf.py')}=mupdf.py",
+            f"--include-data-files={os.path.join(pymupdf_dir, '_mupdf.pyd')}=_mupdf.pyd",
+            # For pymupdf.* submodule imports; mupdfcpp64.dll is auto-included
+            # at the dist root as its detected DLL dependency.
+            "--include-module=pymupdf._mupdf",
+        ])
+
     # Add remaining command options
     cmd.extend([
         "--nofollow-import-to=*.tests,*.test,*.unittest,*.setuptools,*.distutils,*.pkg_resources",

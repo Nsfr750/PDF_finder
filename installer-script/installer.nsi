@@ -4,7 +4,7 @@
 ; Version Information
 ; --------------------------------
 !define MAJOR_VERSION "3"
-!define MINOR_VERSION "0"
+!define MINOR_VERSION "1"
 !define PATCH_VERSION "0"
 !define BUILD_NUMBER "0"
 !define VERSION "${MAJOR_VERSION}.${MINOR_VERSION}.${PATCH_VERSION}.${BUILD_NUMBER}"
@@ -110,8 +110,8 @@ Function .onInit
   StrCpy $AssocImages 0
   
   ; Check if source files exist before installation
-  IfFileExists "..\dist\PDF-Finder_${VERSION}.exe" exe_found
-    MessageBox MB_OK|MB_ICONSTOP "Error: PDF-Finder_${VERSION}.exe not found at ..\dist\PDF-Finder_${VERSION}.exe"
+  IfFileExists "..\dist\PDF-Finder_${SHORT_VERSION}.exe" exe_found
+    MessageBox MB_OK|MB_ICONSTOP "Error: PDF-Finder_${SHORT_VERSION}.exe not found at ..\dist\PDF-Finder_${SHORT_VERSION}.exe"
     Abort
   exe_found:
   
@@ -126,10 +126,6 @@ Function .onInit
   IfFileExists "..\LICENSE" license_found
     MessageBox MB_OK|MB_ICONEXCLAMATION "Warning: LICENSE not found at ..\LICENSE"
   license_found:
-  
-  IfFileExists "..\CHANGELOG.md" changelog_found
-    MessageBox MB_OK|MB_ICONEXCLAMATION "Warning: CHANGELOG.md not found at ..\CHANGELOG.md"
-  changelog_found:
   
   ; Check for previous installation
   ReadRegStr $R0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APPNAME}" "UninstallString"
@@ -280,22 +276,6 @@ Section "MainSection" SecMain
   
   skip_license:
   
-  ; Install CHANGELOG.md
-  IfFileExists "..\docs\CHANGELOG.md" changelog_exists
-    MessageBox MB_OK|MB_ICONEXCLAMATION "Skipping CHANGELOG.md: Source file not found at ..\docs\CHANGELOG.md"
-    Goto skip_changelog
-  
-  changelog_exists:
-  File "..\docs\CHANGELOG.md"
-  IfFileExists "$INSTDIR\CHANGELOG.md" changelog_installed
-    MessageBox MB_OK|MB_ICONSTOP "Failed to install CHANGELOG.md to $INSTDIR"
-    Goto skip_changelog
-  
-  changelog_installed:
-  MessageBox MB_OK|MB_ICONINFORMATION "Successfully installed CHANGELOG.md to $INSTDIR"
-  
-  skip_changelog:
-  
   ; Create uninstaller
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   
@@ -406,7 +386,7 @@ Section "Uninstall"
   Delete "$INSTDIR\Uninstall.exe"
   
   ; Remove installed files
-  Delete "$INSTDIR\PDF-Finder-${VERSION}.exe"
+  Delete "$INSTDIR\PDF-Finder-${SHORT_VERSION}.exe"
   Delete "$INSTDIR\PDF-Finder.exe"
   RMDir /r "$INSTDIR\assets"
   RMDir /r "$INSTDIR\config"
