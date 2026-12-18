@@ -7,11 +7,11 @@ This module provides a graphical interface to view and filter log messages.
 import os
 import re
 from datetime import datetime
-from PyQt6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QTextEdit,
+from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QTextEdit,
                              QComboBox, QPushButton, QLabel, QFileDialog,
                              QMessageBox, QApplication, QLineEdit, QStyle)
-from PyQt6.QtCore import Qt, QRegularExpression, pyqtSlot
-from PyQt6.QtGui import QTextCharFormat, QColor, QTextCursor, QSyntaxHighlighter, QFont
+from PySide6.QtCore import Qt, QRegularExpression, Slot
+from PySide6.QtGui import QTextCharFormat, QColor, QTextCursor, QSyntaxHighlighter, QFont
 
 # Import language manager
 from ..lang.lang_manager import SimpleLanguageManager

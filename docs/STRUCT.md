@@ -16,6 +16,8 @@ PDF_finder/
 ├── assets/                     # Static assets and resources
 ├── config/                     # Configuration files
 ├── script/                     # Core application modules
+├── installer-script/           # Build and installer scripts
+├── docs/                       # Documentation
 ├── tests/                      # Test files
 └── logs/                       # Application logs
 ```
@@ -37,37 +39,69 @@ script/
 │   ├── menu.py                     # Menu system
 │   ├── PDF_viewer.py               # PDF viewer integration
 │   ├── progress_dialog.py          # Progress tracking dialog
+│   ├── scheduler_dialog.py         # Scheduled scanning dialog
 │   ├── settings_dialog.py          # Settings dialog
 │   ├── sponsor.py                  # Sponsor information
+│   ├── stats_dialog.py             # Statistics report dialog
 │   ├── toolbar.py                  # Toolbar management
 │   ├── ui.py                       # Core UI components
 │   └── view_log.py                 # Log viewer
 ├── utils/                          # Utility modules
 │   ├── __init__.py                 # Utils package initialization
-│   ├── advanced_scan.py            # Advanced scanning options
-│   ├── advanced_scanner.py         # Advanced scanning engine
 │   ├── delete.py                   # File deletion operations
 │   ├── drag_drop.py                # Drag and drop functionality
-│   ├── filter.py                   # Filter logic
+│   ├── filters.py                  # Filter logic
 │   ├── gest_recent.py              # Recent files gesture handling
-│   ├── gest_scan.py                # Scan gesture handling
 │   ├── hash_cache.py               # Hash-based caching
 │   ├── logger.py                   # Logging system
+│   ├── pdf_analyzer.py             # Perceptual hash and visual similarity
 │   ├── pdf_comparator.py           # PDF comparison logic
 │   ├── pdf_comparison.py           # PDF comparison algorithms
 │   ├── pdf_utils.py                # PDF utility functions
 │   ├── recents.py                  # Recent files management
+│   ├── report_generator.py         # Report generation (CSV/HTML/PDF/Excel)
 │   ├── scanner.py                  # PDF scanning engine
+│   ├── scheduler.py                # Scheduled scanning
 │   ├── search_dup.py               # Duplicate search functionality
 │   ├── settings.py                 # Application settings
+│   ├── tags.py                     # File tagging system
 │   ├── text_processor.py           # Text processing utilities
 │   ├── updates.py                  # Update checking system
-│   ├── urils.py                    # Utility functions
+│   ├── utils.py                    # Utility functions
 │   └── version.py                  # Version information
 └── lang/                           # Language and translation system
     ├── __init__.py                 # Language package initialization
     ├── lang_manager.py             # Language management system
-    └── LANG-FILES                  # Translation data (Python module)
+    ├── en.py                       # English translations
+    ├── it.py                       # Italian translations
+    ├── es.py                       # Spanish translations
+    ├── fr.py                       # French translations
+    ├── de.py                       # German translations
+    ├── pt.py                       # Portuguese translations
+    ├── ru.py                       # Russian translations
+    ├── ua.py                       # Ukrainian translations
+    ├── ja.py                       # Japanese translations
+    ├── zh.py                       # Chinese translations
+    ├── ar.py                       # Arabic translations
+    └── he.py                       # Hebrew translations
+```
+
+## Build and Installer Scripts (installer-script/)
+
+The `installer-script/` directory contains the packaging toolchain:
+
+```text
+installer-script/
+├── assets/                       # Installer assets
+├── nuitka_build_win.py           # Nuitka build script (Windows)
+├── build_linux.py                # Nuitka build script (Linux)
+├── build_linux.sh                # Linux build shell wrapper
+├── nuitka.config.toml            # Nuitka configuration
+├── installer.nsi                 # NSIS installer script
+├── setup.py                      # Package setup / PyPI metadata
+├── publish_to_pypi.py            # PyPI publishing script
+├── clean_pycache.py              # __pycache__/.pyc cleanup utility
+└── firma.bat                     # Executable signing script
 ```
 
 ### Language System (script/lang/)
@@ -84,12 +118,12 @@ script/lang/
 ├── de.py                           # German language translations
 ├── pt.py                           # Portuguese language translations
 ├── ru.py                           # Russian language translations
-├── uk.py                           # Ukrainian language translations
+├── ua.py                           # Ukrainian language translations
 ├── ja.py                           # Japanese language translations
 ├── zh.py                           # Chinese language translations
 └── he.py                           # Hebrew language translations
-    
-```text
+```
+
 ## Static Assets (assets/)
 
 ```text
@@ -157,17 +191,18 @@ tests/
 - **pdf_utils.py**: PDF file manipulation utilities
 - **pdf_comparator.py**: PDF comparison algorithms
 - **pdf_comparison.py**: Advanced comparison logic
+- **pdf_analyzer.py**: Perceptual hashing and visual similarity scoring
 
 ### 4. Performance Optimization
 
 - **cache_manager.py**: Manages scanning cache for performance
 - **hash_cache.py**: Hash-based caching system
-- **advanced_scanner.py**: Optimized scanning algorithms
+- **scanner.py**: Parallel hashing via thread pool
 
 ### 5. Internationalization
 
 - **script/lang/lang_manager.py**: Enhanced language management system
-- **script/lang/translations.py**: Translation data as Python module
+- **script/lang/*.py**: Translation data as Python modules (one file per language)
 - **12 languages supported**: English, Italian, Spanish, French, German, Portuguese, Russian, Ukrainian, Japanese, Chinese, Arabic, Hebrew
 
 ### 6. Configuration and Settings
@@ -188,11 +223,19 @@ tests/
 - **about.py**: About dialog with version and author information
 - **sponsor.py**: Sponsor information
 
+### 9. Reports, Tags and Scheduling
+
+- **report_generator.py**: Scan statistics and report export (CSV, HTML, PDF, Excel)
+- **stats_dialog.py**: Statistics dialog with charts
+- **tags.py**: Per-file tagging system persisted to `config/tags.json`
+- **scheduler.py**: Scheduled scanning engine
+- **scheduler_dialog.py**: Scheduled scanning configuration UI
+
 ## Data Flow
 
-1. **Application Startup**: `main.py` → Initialize logging (`script/logger.py`) → Load settings (`script/utils/settings.py`) → Create main window (`script/UI/main_window.py`)
-2. **User Interaction**: UI events (`script/UI/`) → Menu/Toolbar actions (`script/menu.py`, `script/UI/toolbar.py`) → Business logic (`script/utils/`) → File operations
-3. **Scanning Process**: User selects folder → Scanner processes files (`script/utils/scanner.py`) → Cache stores results (`script/utils/cache_manager.py`) → UI displays duplicates (`script/UI/ui.py`)
+1. **Application Startup**: `main.py` → Initialize logging (`script/utils/logger.py`) → Load settings (`script/utils/settings.py`) → Create main window (`script/UI/main_window.py`)
+2. **User Interaction**: UI events (`script/UI/`) → Menu/Toolbar actions (`script/UI/menu.py`, `script/UI/toolbar.py`) → Business logic (`script/utils/`) → File operations
+3. **Scanning Process**: User selects folder → Scanner processes files (`script/utils/scanner.py`) → Cache stores results (`script/UI/cache_manager.py`) → UI displays duplicates (`script/UI/ui.py`)
 4. **Language Switching**: User changes language → Language manager loads translations (`script/lang/lang_manager.py`) → UI updates text
 5. **Settings Management**: User modifies settings → Settings saved (`script/utils/settings.py`) → Application behavior updated
 
@@ -227,12 +270,12 @@ tests/
 
 Key Python packages used:
 
-- **PyQt6**: GUI framework
+- **PySide6**: GUI framework
 - **PyMuPDF**: PDF processing
 - **tqdm**: Progress bars
 - **send2trash**: Safe file deletion
 - **psutil**: System utilities
-- **PyQt6-QtPdf**: PDF viewing support
+- **PySide6-QtPdf**: PDF viewing support
 
 ## Development Guidelines
 
@@ -242,8 +285,8 @@ Key Python packages used:
    - `script/lang/`: Language and translation system
    - Keep related functionality in separate modules
 2. **Internationalization**: All user-facing text should use the translation system via `script/lang/lang_manager.py`
-3. **Error Handling**: Implement proper error handling and logging using `script/logger.py`
-4. **Performance**: Use caching for expensive operations via `script/utils/cache_manager.py`
+3. **Error Handling**: Implement proper error handling and logging using `script/utils/logger.py`
+4. **Performance**: Use caching for expensive operations via `script/UI/cache_manager.py`
 5. **Testing**: Write tests for new functionality in the `tests/` directory
 6. **Documentation**: Update documentation for new features in the `docs/` directory
 7. **Import Structure**: Use proper relative imports within packages (e.g., `from .utils.scanner import PDFScanner`)

@@ -13,6 +13,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added the full `about.*` translation section to all 12 supported languages (previously only English and Italian had it)
   - Added the complete `sponsor.*` key set (`sponsor.window_title`, `sponsor.links.*`, `sponsor.qr_tooltip`, `sponsor.ways_to_support`, `sponsor.other_ways.*`, `sponsor.buttons.*`) to all 12 languages
   - Added `sponsor.buttons.copied` to English and Italian
+- **Advanced PDF Analysis**
+  - Visual (perceptual) similarity for image-only/scanned PDFs via OpenCV DCT hashing (no PIL)
+  - Password-protected PDF support with interactive password prompt
+- **Parallel Scanning**
+  - Parallel file hashing and text extraction with a configurable thread pool (`scanning.max_workers` setting)
+  - Improved memory usage in batch operations (explicit GC passes, single-pass comparison)
+- **User Interface**
+  - Drag-and-drop of folders and PDF files onto the main window to start a scan
+  - First-page thumbnails in the duplicates tree
+  - File tagging and categorization (Tags column, Add/Remove Tag context menu, persisted in `config/tags.json`)
+- **Reporting**
+  - Statistics dialog with summary metrics and a QPainter-based size distribution chart
+  - Report export in CSV, HTML, PDF and Excel formats
+- **Scheduled Scanning**: periodic scans with optional automatic HTML report export
 
 ### Fixed in 3.1.0
 
@@ -31,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed in 3.1.0
 
+- **Migrated from PyQt6 to PySide6**: all `PyQt6` imports replaced, `pyqtSignal`/`pyqtSlot` → `Signal`/`Slot`, `receivers()` replaced by a per-thread connection flag, `PYQT_VERSION_STR`/`QT_VERSION_STR` replaced by `PySide6.__version__`/`qVersion()`
 - Build output filename is now generated dynamically from the version (`PDF-Finder_{version}`)
 
 ## [3.0.0] - 2025-09-25
@@ -124,7 +139,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - Resolved issue where only one selected file was being removed from UI even when multiple files were successfully deleted
 
   - Added maintenance script for cleaning Python cache files
-    - Created script/clean_pycache.py with comprehensive cleanup functionality
+    - Created installer-script/clean_pycache.py with comprehensive cleanup functionality
     - Script supports dry-run mode, verbose output, and selective cleaning
     - Can clean `__pycache__` directories, .pyc files, and .pyo files
     - Includes command-line interface with multiple options and help documentation

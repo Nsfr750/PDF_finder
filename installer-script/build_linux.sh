@@ -54,12 +54,12 @@ $PYTHON_CMD -m nuitka \
     --output-filename="$OUTPUT_BIN" \
     --output-dir="$DIST_DIR" \
     --enable-console \
-    --include-package=PyQt6 \
-    --include-package=PyQt6.QtCore \
-    --include-package=PyQt6.QtGui \
-    --include-package=PyQt6.QtWidgets \
-    --include-package=PyQt6.QtPrintSupport \
-    --include-package=PyQt6.QtSvg \
+    --include-package=PySide6 \
+    --include-package=PySide6.QtCore \
+    --include-package=PySide6.QtGui \
+    --include-package=PySide6.QtWidgets \
+    --include-package=PySide6.QtPrintSupport \
+    --include-package=PySide6.QtSvg \
     --include-package=tqdm \
     --include-package=send2trash \
     --include-package=psutil \

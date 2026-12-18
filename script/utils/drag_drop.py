@@ -1,7 +1,7 @@
 import os
 import logging
-from PyQt6.QtCore import QMimeData, Qt, QUrl
-from PyQt6.QtGui import QDragEnterEvent, QDropEvent, QDragMoveEvent
+from PySide6.QtCore import QMimeData, Qt, QUrl
+from PySide6.QtGui import QDragEnterEvent, QDropEvent, QDragMoveEvent
 from typing import List, Optional, Union, Callable
 from ..lang.lang_manager import SimpleLanguageManager
 
@@ -68,18 +68,24 @@ class FileDropHandler:
         event.ignore()
     
     def dropEvent(self, event: QDropEvent):
-        """Handle drop event."""
+        """Handle drop event.
+
+        Passes local paths (directories and files with accepted extensions)
+        to the registered callback.
+        """
         if event.mimeData().hasUrls():
-            file_paths = []
+            paths = []
             for url in event.mimeData().urls():
-                if url.isLocalFile() and self._has_accepted_extension(url.toLocalFile()):
-                    file_paths.append(url.toLocalFile())
-            
-            if file_paths and self._file_drop_callback:
-                self._file_drop_callback(file_paths)
+                if url.isLocalFile():
+                    local = url.toLocalFile()
+                    if os.path.isdir(local) or self._has_accepted_extension(local):
+                        paths.append(local)
+
+            if paths and self._file_drop_callback:
+                self._file_drop_callback(paths)
                 event.acceptProposedAction()
                 return
-        
+
         event.ignore()
 
 class FileDropHandlerWrapper:

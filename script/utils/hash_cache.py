@@ -279,13 +279,15 @@ class HashCache:
         
         return None
     
-    def cache_file(self, file_path: str, force_reprocess: bool = False) -> CacheEntry:
+    def cache_file(self, file_path: str, force_reprocess: bool = False,
+                   password: Optional[str] = None) -> CacheEntry:
         """
         Cache a PDF file's hash and text content.
-        
+
         Args:
             file_path: Path to the PDF file
             force_reprocess: Force reprocessing even if cached
+            password: Optional password for encrypted PDFs
             
         Returns:
             CacheEntry with file information
@@ -314,7 +316,7 @@ class HashCache:
         
         # Extract text content
         try:
-            text_content = self.text_processor.extract_text(file_path)
+            text_content = self.text_processor.extract_text(file_path, password=password)
             text_hash = self._calculate_text_hash(text_content)
             
             # Get page count with timeout
@@ -494,27 +496,30 @@ class HashCache:
         # Filter out groups with only one file
         return {hash_val: files for hash_val, files in hash_groups.items() if len(files) > 1}
     
-    def find_duplicates_by_content(self, file_paths: List[str], 
-                                 similarity_threshold: float = 0.9) -> Dict[str, List[str]]:
+    def find_duplicates_by_content(self, file_paths: List[str],
+                                 similarity_threshold: float = 0.9,
+                                 passwords: Optional[Dict[str, str]] = None) -> Dict[str, List[str]]:
         """
         Find duplicate files by text content similarity.
-        
+
         Args:
             file_paths: List of file paths to check
             similarity_threshold: Minimum similarity score (0.0-1.0)
-            
+            passwords: Optional mapping of file path to password for encrypted PDFs
+
         Returns:
             Dictionary mapping representative file to list of similar files
         """
+        passwords = passwords or {}
         content_groups = {}
         processed = set()
-        
+
         for i, file_path in enumerate(file_paths):
             if file_path in processed:
                 continue
-                
+
             try:
-                entry = self.cache_file(file_path)
+                entry = self.cache_file(file_path, password=passwords.get(file_path))
                 if not entry.text_hash:
                     continue
                 
@@ -525,7 +530,7 @@ class HashCache:
                         continue
                         
                     try:
-                        other_entry = self.cache_file(other_path)
+                        other_entry = self.cache_file(other_path, password=passwords.get(other_path))
                         if not other_entry.text_hash:
                             continue
                         

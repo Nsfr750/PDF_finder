@@ -581,8 +581,3 @@ A: Download the latest version from GitHub releases and replace the old files.
 - [Email Support](mailto:nsfr750@yandex.com)
 - [Bug Reports](https://github.com/Nsfr750/PDF_finder/issues/new)
 - [Feature Requests](https://github.com/Nsfr750/PDF_finder/issues/new)
-
----
-
-*Last Updated: September 2025*
-*Version: 3.1.0*

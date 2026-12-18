@@ -1,9 +1,9 @@
 """
 Progress dialog for showing scan progress.
 """
-from PyQt6.QtWidgets import (QDialog, QVBoxLayout, QLabel, 
+from PySide6.QtWidgets import (QDialog, QVBoxLayout, QLabel, 
                             QProgressBar, QPushButton, QDialogButtonBox, QWidget)
-from PyQt6.QtCore import Qt, pyqtSignal, QTimer
+from PySide6.QtCore import Qt, Signal, QTimer
 import logging
 
 logger = logging.getLogger(__name__)
@@ -12,9 +12,9 @@ class ScanProgressDialog(QDialog):
     """Dialog for displaying scan progress with a progress bar."""
     
     # Signal to cancel the operation
-    cancelled = pyqtSignal()
+    cancelled = Signal()
     # Signal to request dialog closure (for proper cleanup)
-    close_requested = pyqtSignal()
+    close_requested = Signal()
     
     def __init__(self, parent=None, title="Scan in Progress", message="Scanning files..."):
         """Initialize the progress dialog.
@@ -169,7 +169,7 @@ class ScanProgressDialog(QDialog):
         self.update()
         
         # Process events to ensure UI is updated
-        from PyQt6.QtCore import QCoreApplication
+        from PySide6.QtCore import QCoreApplication
         QCoreApplication.processEvents()
         
         logger.debug(f"Close button visible: {self.close_button.isVisible()}")
@@ -191,7 +191,7 @@ class ScanProgressDialog(QDialog):
                     child.update()
                     
             # Process events to ensure the UI is responsive
-            from PyQt6.QtCore import QCoreApplication
+            from PySide6.QtCore import QCoreApplication
             QCoreApplication.processEvents()
         except Exception as e:
             # If there's any error during the update, log it but don't crash
@@ -211,7 +211,7 @@ class ScanProgressDialog(QDialog):
         self.close_requested.emit()
 
         # Process events to ensure the UI is updated before closing
-        from PyQt6.QtCore import QCoreApplication
+        from PySide6.QtCore import QCoreApplication
         QCoreApplication.processEvents()
 
         # Accept the close event

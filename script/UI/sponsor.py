@@ -1,8 +1,8 @@
-from PyQt6.QtWidgets import (QDialog, QVBoxLayout, QLabel, QPushButton, 
+from PySide6.QtWidgets import (QDialog, QVBoxLayout, QLabel, QPushButton, 
                              QHBoxLayout, QTextBrowser, QApplication, QWidget,
                              QGridLayout, QSizePolicy)
-from PyQt6.QtCore import Qt, QUrl, QSize, QBuffer, QTimer
-from PyQt6.QtGui import QPixmap, QDesktopServices, QImage, QIcon
+from PySide6.QtCore import Qt, QUrl, QSize, QBuffer, QTimer
+from PySide6.QtGui import QPixmap, QDesktopServices, QImage, QIcon
 import webbrowser
 import os
 import io

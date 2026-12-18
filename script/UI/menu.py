@@ -1,11 +1,11 @@
 """
 Menu implementation for the PDF Duplicate Finder application.
 """
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QMenu, QMenuBar, QFileDialog, QMessageBox, QApplication, QStyle
 )
-from PyQt6.QtGui import QAction, QActionGroup, QIcon, QPixmap, QColor
-from PyQt6.QtCore import Qt, QObject, QCoreApplication
+from PySide6.QtGui import QAction, QActionGroup, QIcon, QPixmap, QColor
+from PySide6.QtCore import Qt, QObject, QCoreApplication
 
 import os
 import webbrowser
@@ -115,6 +115,17 @@ class MenuBar(QObject):
         if hasattr(self.parent, 'on_export_csv'):
             self.actions['export_csv'].triggered.connect(self.parent.on_export_csv)
         menu.addAction(self.actions['export_csv'])
+
+        # Export Report (CSV/HTML/PDF/Excel)
+        self.actions['export_report'] = QAction(
+            QApplication.style().standardIcon(QStyle.StandardPixmap.SP_DialogSaveButton),
+            self.tr("Export Report"),
+            self.parent
+        )
+        self.actions['export_report'].setStatusTip(self.tr("Export last scan results to CSV, HTML, PDF or Excel"))
+        if hasattr(self.parent, 'on_export_report'):
+            self.actions['export_report'].triggered.connect(self.parent.on_export_report)
+        menu.addAction(self.actions['export_report'])
         
         # Add separator
         menu.addSeparator()
@@ -252,7 +263,29 @@ class MenuBar(QObject):
         if hasattr(self.parent, 'on_show_cache_manager'):
             self.actions['cache_manager'].triggered.connect(self.parent.on_show_cache_manager)
         menu.addAction(self.actions['cache_manager'])
-        
+
+        # Statistics Report action
+        self.actions['stats_report'] = QAction(
+            QApplication.style().standardIcon(QStyle.StandardPixmap.SP_FileDialogInfoView),
+            self.tr("Statistics Report"),
+            self.parent
+        )
+        self.actions['stats_report'].setStatusTip(self.tr("Show statistics and charts for the last scan"))
+        if hasattr(self.parent, 'on_show_stats'):
+            self.actions['stats_report'].triggered.connect(self.parent.on_show_stats)
+        menu.addAction(self.actions['stats_report'])
+
+        # Scheduled Scanning action
+        self.actions['scheduler'] = QAction(
+            QApplication.style().standardIcon(QStyle.StandardPixmap.SP_BrowserReload),
+            self.tr("Scheduled Scanning"),
+            self.parent
+        )
+        self.actions['scheduler'].setStatusTip(self.tr("Configure periodic scans and automatic reports"))
+        if hasattr(self.parent, 'on_scheduler'):
+            self.actions['scheduler'].triggered.connect(self.parent.on_scheduler)
+        menu.addAction(self.actions['scheduler'])
+
         # Add separator
         menu.addSeparator()
         
@@ -559,8 +592,8 @@ class MenuBar(QObject):
         """Open the GitHub wiki page in the default browser."""
         try:
             import webbrowser
-            from PyQt6.QtGui import QDesktopServices
-            from PyQt6.QtCore import QUrl
+            from PySide6.QtGui import QDesktopServices
+            from PySide6.QtCore import QUrl
             
             wiki_url = "https://github.com/Nsfr750/PDF_finder/wiki"
             

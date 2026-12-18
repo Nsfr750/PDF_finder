@@ -2,11 +2,11 @@ import os
 import logging
 import psutil
 import time
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QLabel, QPushButton, 
     QHBoxLayout, QMessageBox, QCheckBox, QApplication
 )
-from PyQt6.QtCore import Qt, QTimer
+from PySide6.QtCore import Qt, QTimer
 import send2trash
 # Import language manager
 from ..lang.lang_manager import SimpleLanguageManager

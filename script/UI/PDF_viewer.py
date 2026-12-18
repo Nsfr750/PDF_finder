@@ -5,12 +5,12 @@ This module provides an enhanced PDF viewer with navigation, zoom, and search ca
 """
 import os
 import pymupdf
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
+from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
                             QFileDialog, QMessageBox, QSlider, QLineEdit, QToolBar, 
                             QSizePolicy, QMainWindow, QApplication, QSplitter, QScrollArea,
                             QStatusBar)
-from PyQt6.QtCore import Qt, QSize, QTimer, pyqtSignal, QUrl, QPoint
-from PyQt6.QtGui import QPixmap, QImage, QAction, QPainter, QIcon, QKeySequence, QDesktopServices
+from PySide6.QtCore import Qt, QSize, QTimer, Signal, QUrl, QPoint
+from PySide6.QtGui import QPixmap, QImage, QAction, QPainter, QIcon, QKeySequence, QDesktopServices
 import logging
 
 # Import language manager

@@ -9,12 +9,12 @@ from pathlib import Path
 import os
 from datetime import datetime, timedelta
 
-# PyQt6 imports
-from PyQt6.QtWidgets import (
+# PySide6 imports
+from PySide6.QtWidgets import (
     QMessageBox, QDialog, QVBoxLayout, QLabel, QPushButton, QCheckBox, QDialogButtonBox,
     QProgressDialog, QApplication
 )
-from PyQt6.QtCore import Qt, QThread, pyqtSignal, QObject
+from PySide6.QtCore import Qt, QThread, Signal, QObject
 
 # Import language manager
 from script.lang.lang_manager import SimpleLanguageManager
@@ -34,7 +34,7 @@ class UpdateChecker(QObject):
     """Handles checking for application updates."""
     
     # Signal emitted when update check is complete
-    update_check_complete = pyqtSignal(dict, bool)
+    update_check_complete = Signal(dict, bool)
     
     def __init__(self, current_version: str, config_path: Optional[Path] = None):
         """Initialize the update checker.
@@ -275,7 +275,7 @@ def check_for_updates(parent=None, current_version: str = "1.0.0", force_check: 
     
     # Use a thread to avoid freezing the UI
     class UpdateThread(QThread):
-        finished_signal = pyqtSignal(tuple)
+        finished_signal = Signal(tuple)
         
         def run(self):
             try:

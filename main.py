@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from typing import Optional, Dict, Any, List
 
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QApplication, QMainWindow, QFileDialog, QMessageBox, QMenu,
     QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QStatusBar, QSplitter,
     QWidget, QListWidget, QListWidgetItem, QProgressBar, QTreeWidget, QTreeWidgetItem,
@@ -17,7 +17,7 @@ from PyQt6.QtWidgets import (
     QToolButton, QSizePolicy, QSpacerItem, QFrame,
     QProgressDialog
 )
-from PyQt6.QtGui import (
+from PySide6.QtGui import (
     QAction, QActionGroup, QIcon, QPixmap, QPainter, QColor, 
     QFont, QFontMetrics, QTextDocument, QTextCursor, 
     QTextCharFormat, QTextFormat, QTextOption, QSyntaxHighlighter, 
@@ -28,8 +28,8 @@ from PyQt6.QtGui import (
     QShowEvent, QHideEvent, QFocusEvent, QWindowStateChangeEvent,
     QPaintEvent
 )
-from PyQt6.QtCore import (
-    Qt, QSize, QTimer, QThread, pyqtSignal, pyqtSlot,
+from PySide6.QtCore import (
+    Qt, QSize, QTimer, QThread, Signal, Slot,
     QObject, QEvent, QPoint, QRect, QRectF, QUrl,
     QLocale, QTranslator, QLibraryInfo, QMetaObject, Q_ARG,
     QMutex, QMutexLocker, QCoreApplication, QDateTime
@@ -38,6 +38,7 @@ from PyQt6.QtCore import (
 from datetime import datetime
 import csv
 import shutil
+import threading
 try:
     import send2trash
     SEND2TRASH_AVAILABLE = True
@@ -50,6 +51,7 @@ from script.utils.settings import AppSettings
 from script.utils.logger import get_logger
 from script.UI.settings_dialog import SettingsDialog
 from script.utils.scanner import PDFScanner
+from script.utils.scheduler import ScanScheduler
 from script.UI.progress_dialog import ScanProgressDialog
 
 # Set up logger
@@ -57,7 +59,10 @@ logger = get_logger('main')
 
 class PDFDuplicateFinder(MainWindow):
     """Main application window for PDF Duplicate Finder."""
-    
+
+    # Emitted when the scanner needs a password for an encrypted PDF
+    password_needed = Signal(str)
+
     def __init__(self, parent: Optional[QObject] = None):
         """Initialize the application window."""
         logger.info("Initializing PDF Duplicate Finder")
@@ -102,6 +107,15 @@ class PDFDuplicateFinder(MainWindow):
         
         # Initialize progress dialog
         self.progress_dialog = None
+
+        # Password prompt plumbing for encrypted PDFs
+        self._password_results: Dict[str, Optional[str]] = {}
+        self._password_event = threading.Event()
+        self.password_needed.connect(self._on_password_needed)
+
+        # Scheduled scanning
+        self.scheduler = ScanScheduler(self)
+        self.scan_finished.connect(self.scheduler.on_scan_finished)
     
     def _initialize_hash_cache(self):
         """Initialize the hash cache if enabled in settings."""
@@ -212,9 +226,11 @@ class PDFDuplicateFinder(MainWindow):
                 dpi=dpi,
                 enable_hash_cache=enable_hash_cache,
                 cache_dir=cache_dir,
-                language_manager=self.language_manager
+                language_manager=self.language_manager,
+                max_workers=int(self.settings.get('scanning.max_workers', 0) or 0),
+                password_provider=self._password_provider
             )
-            
+
             # Move scanner to thread
             self._scanner.moveToThread(self.scan_thread)
             
@@ -273,9 +289,11 @@ class PDFDuplicateFinder(MainWindow):
                 dpi=dpi,
                 enable_hash_cache=enable_hash_cache,
                 cache_dir=cache_dir,
-                language_manager=self.language_manager
+                language_manager=self.language_manager,
+                max_workers=int(self.settings.get('scanning.max_workers', 0) or 0),
+                password_provider=self._password_provider
             )
-            
+
             logger.debug("PDF scanner initialized successfully")
             
         except Exception as e:
@@ -337,7 +355,7 @@ class PDFDuplicateFinder(MainWindow):
             self.progress_dialog = None
             
             # Process events to ensure everything is cleaned up
-            from PyQt6.QtCore import QCoreApplication
+            from PySide6.QtCore import QCoreApplication
             QCoreApplication.processEvents()
             logger.debug("Progress dialog auto-close completed")
     
@@ -350,7 +368,7 @@ class PDFDuplicateFinder(MainWindow):
                 self.progress_dialog._update_timer.stop()
             
             # Process events to ensure the dialog is properly updated
-            from PyQt6.QtCore import QCoreApplication
+            from PySide6.QtCore import QCoreApplication
             QCoreApplication.processEvents()
             
             # Close the dialog if it's still visible
@@ -375,6 +393,37 @@ class PDFDuplicateFinder(MainWindow):
         # The dialog should be closed either by user clicking Close button
         # or when scan is cancelled (handled in cancel_scan method)
     
+    def _password_provider(self, file_path: str) -> Optional[str]:
+        """Called from the scanner thread when a PDF needs a password.
+
+        Emits ``password_needed`` (handled on the UI thread) and blocks until
+        the user answers or the timeout expires.
+
+        Args:
+            file_path: Path of the encrypted PDF.
+
+        Returns:
+            The entered password, or None if cancelled/timed out.
+        """
+        self._password_event.clear()
+        self.password_needed.emit(file_path)
+        # Wait up to 2 minutes for the user to respond
+        if self._password_event.wait(timeout=120):
+            return self._password_results.pop(file_path, None)
+        return None
+
+    def _on_password_needed(self, file_path: str):
+        """UI-thread slot: prompt the user for a PDF password."""
+        from PySide6.QtWidgets import QInputDialog
+        pwd, ok = QInputDialog.getText(
+            self,
+            self.tr("Password Required"),
+            self.tr("Enter password for:\n{}").format(os.path.basename(file_path)),
+            QLineEdit.EchoMode.Password
+        )
+        self._password_results[file_path] = pwd if ok else None
+        self._password_event.set()
+
     def _on_scan_finished(self, duplicate_groups=None):
         """Handle scan completion."""
         logger.info("Scan finished")
@@ -402,11 +451,14 @@ class PDFDuplicateFinder(MainWindow):
             
             # Auto-close the dialog after 2 seconds since close button doesn't work
             logger.debug("Scheduling auto-close of progress dialog in 2 seconds")
-            from PyQt6.QtCore import QTimer
+            from PySide6.QtCore import QTimer
             QTimer.singleShot(2000, self._auto_close_progress_dialog)
         
         # Update the UI directly since we're already on the main thread
         self._update_scan_results_ui()
+
+        # Notify listeners (e.g. the scheduler's auto-export)
+        self.scan_finished.emit()
     
     def _update_scan_results_ui(self):
         """Update the UI with the latest scan results.
@@ -580,11 +632,11 @@ class PDFDuplicateFinder(MainWindow):
             # Update status bar
             self.status_bar.showMessage(self.tr("Scanning: {}").format(folder_path))
             
-            # Connect thread signals (only if not already connected)
-            if not self.scan_thread.receivers(self.scan_thread.started):
+            # Connect thread signals (only once per thread)
+            if not getattr(self.scan_thread, '_scanner_connected', False):
                 self.scan_thread.started.connect(self._scanner.start_scan)
-            if not self.scan_thread.receivers(self.scan_thread.finished):
                 self.scan_thread.finished.connect(self.scan_thread.deleteLater)
+                self.scan_thread._scanner_connected = True
             
             # Set scan parameters
             self._scanner.scan_parameters = {
@@ -593,7 +645,9 @@ class PDFDuplicateFinder(MainWindow):
                 'min_file_size': 1024,  # 1KB
                 'max_file_size': 1024 * 1024 * 1024,  # 1GB
                 'min_similarity': self.settings.get('comparison_threshold', 0.8),
-                'enable_text_compare': self.settings.get('enable_text_compare', True)
+                'enable_text_compare': self.settings.get('enable_text_compare', True),
+                'max_workers': int(self.settings.get('scanning.max_workers', 0) or 0),
+                'password_provider': self._password_provider
             }
             
             # Start the thread
@@ -642,6 +696,61 @@ class PDFDuplicateFinder(MainWindow):
                 self.tr("Error"),
                 self.tr("Failed to start scan: {}").format(str(e))
             )
+
+    def on_show_stats(self):
+        """Show the statistics dialog for the last scan results."""
+        if not getattr(self, 'last_scan_duplicates', None):
+            QMessageBox.information(
+                self, self.tr("Statistics"),
+                self.tr("No results. Please run a scan first.")
+            )
+            return
+        from script.utils.report_generator import collect_statistics
+        from script.UI.stats_dialog import StatsDialog
+        stats = collect_statistics(self.last_scan_duplicates)
+        dlg = StatsDialog(stats, self.last_scan_duplicates, self,
+                          language_manager=self.language_manager)
+        dlg.exec()
+
+    def on_export_report(self):
+        """Export the last scan results to CSV/HTML/PDF/Excel."""
+        if not getattr(self, 'last_scan_duplicates', None):
+            QMessageBox.information(
+                self, self.tr("Export Report"),
+                self.tr("No results to export. Please run a scan first.")
+            )
+            return
+        dest, _ = QFileDialog.getSaveFileName(
+            self, self.tr("Export Report"), "duplicate_report",
+            "CSV (*.csv);;HTML (*.html);;PDF (*.pdf);;Excel (*.xlsx)"
+        )
+        if not dest:
+            return
+        try:
+            from script.utils.report_generator import export_report
+            export_report(self.last_scan_duplicates, dest)
+            QMessageBox.information(
+                self, self.tr("Export Report"),
+                self.tr("Report saved to:\n{}").format(dest)
+            )
+        except ImportError:
+            QMessageBox.warning(
+                self, self.tr("Export Report"),
+                self.tr("Excel export requires the 'openpyxl' package.")
+            )
+        except Exception as e:
+            logger.error(f"Export failed: {e}", exc_info=True)
+            QMessageBox.critical(
+                self, self.tr("Export Report"),
+                self.tr("Export failed: {}").format(e)
+            )
+
+    def on_scheduler(self):
+        """Open the scheduled scanning dialog."""
+        from script.UI.scheduler_dialog import SchedulerDialog
+        dlg = SchedulerDialog(self.scheduler, self,
+                              language_manager=self.language_manager)
+        dlg.exec()
 
     def on_export_csv(self):
         """Export the latest scan results to a CSV file."""

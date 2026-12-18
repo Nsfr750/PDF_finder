@@ -22,23 +22,34 @@ class TextProcessor:
     def __init__(self, options: Optional[TextExtractionOptions] = None):
         self.options = options or TextExtractionOptions()
     
-    def extract_text(self, file_path: str) -> str:
-        """Extract and process text from PDF with timeout protection."""
+    def extract_text(self, file_path: str, password: Optional[str] = None) -> str:
+        """Extract and process text from PDF with timeout protection.
+
+        Args:
+            file_path: Path to the PDF file.
+            password: Optional password for encrypted PDFs.
+        """
         try:
             # Use timeout mechanism to prevent hanging
-            result = self._extract_text_with_timeout(file_path, timeout=30.0)  # 30 second timeout
+            result = self._extract_text_with_timeout(file_path, timeout=30.0, password=password)  # 30 second timeout
             return self._process_text(result)
         except Exception as e:
             logger.error(f"Error extracting text from {file_path}: {e}")
             return ""
-    
-    def _extract_text_with_timeout(self, file_path: str, timeout: float = 30.0) -> str:
+
+    def _extract_text_with_timeout(self, file_path: str, timeout: float = 30.0,
+                                   password: Optional[str] = None) -> str:
         """Extract text from PDF with timeout protection."""
         result_container = {'text': "", 'error': None}
-        
+
         def extract_worker():
             try:
                 doc = pymupdf.open(file_path)
+                if doc.needs_pass:
+                    if not password or not doc.authenticate(password):
+                        doc.close()
+                        result_container['error'] = ValueError("Password required or incorrect")
+                        return
                 text = ""
                 for page in doc:
                     text += page.get_text("text") + "\n"

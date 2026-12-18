@@ -31,7 +31,7 @@ include_qt_plugins = [
 # Follow and include imports
 follow_imports = true
 include_package = [
-  "PyQt6",
+  "PySide6",
   "pymupdf",
   "wand",
   "numpy",

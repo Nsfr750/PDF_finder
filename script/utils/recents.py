@@ -4,7 +4,7 @@ import logging
 from pathlib import Path
 from typing import List, Optional, Dict, Any
 from datetime import datetime
-from PyQt6.QtCore import QSettings, QObject, pyqtSignal as Signal
+from PySide6.QtCore import QSettings, QObject, Signal
 
 logger = logging.getLogger('PDFDuplicateFinder')
 

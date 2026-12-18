@@ -5,13 +5,16 @@ This module provides the PDFScanner class for scanning directories for duplicate
 It includes improved error handling, logging, and hash caching for performance optimization.
 """
 import os
+import gc
 import logging
 import traceback
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Dict, Any, List, Optional, Callable
-from PyQt6.QtCore import pyqtSignal, QObject
+from PySide6.QtCore import Signal, QObject
 
 from .hash_cache import HashCache
 from .text_processor import TextProcessor
+from .pdf_analyzer import is_password_protected
 
 # Set up logging
 logger = logging.getLogger(__name__)
@@ -25,27 +28,35 @@ class PDFScanner(QObject):
     """
     
     # Signals
-    status_updated = pyqtSignal(str, int, int)  # message, current, total
-    progress_updated = pyqtSignal(int, int, str)  # current, total, current_file
-    duplicates_found = pyqtSignal(list)  # list of duplicate groups
-    finished = pyqtSignal(list)  # list of duplicate groups (emitted when scan is complete)
+    status_updated = Signal(str, int, int)  # message, current, total
+    progress_updated = Signal(int, int, str)  # current, total, current_file
+    duplicates_found = Signal(list)  # list of duplicate groups
+    finished = Signal(list)  # list of duplicate groups (emitted when scan is complete)
     
-    def __init__(self, threshold: float = 0.8, dpi: int = 150, 
+    def __init__(self, threshold: float = 0.8, dpi: int = 150,
                  enable_hash_cache: bool = True, cache_dir: Optional[str] = None,
-                 language_manager=None):
+                 language_manager=None, max_workers: int = 0,
+                 password_provider: Optional[Callable[[str], Optional[str]]] = None):
         """Initialize the PDF scanner with the given settings.
-        
+
         Args:
             threshold: Similarity threshold for considering PDFs as duplicates (0.0 to 1.0)
             dpi: DPI resolution for image-based comparison
             enable_hash_cache: Whether to enable hash caching for performance
             cache_dir: Directory to store cache files (defaults to ~/.pdf_finder_cache)
             language_manager: Language manager for translations
+            max_workers: Number of worker threads for parallel file processing
+                (0 = auto, based on CPU count)
+            password_provider: Optional callable invoked with a file path when an
+                encrypted PDF is found; must return the password or None to skip
         """
         super().__init__()
         self.threshold = threshold
         self.dpi = dpi
         self.enable_hash_cache = enable_hash_cache
+        self.max_workers = max_workers
+        self.password_provider = password_provider
+        self._passwords: Dict[str, str] = {}
         self.scan_parameters: Dict[str, Any] = {}
         self._stop_requested = False
         
@@ -114,6 +125,10 @@ class PDFScanner(QObject):
             max_size = self.scan_parameters.get('max_file_size', 1024 * 1024 * 1024)  # 1GB
             min_similarity = self.scan_parameters.get('min_similarity', 0.8)
             enable_text_compare = self.scan_parameters.get('enable_text_compare', True)
+            if 'max_workers' in self.scan_parameters:
+                self.max_workers = int(self.scan_parameters['max_workers'] or 0)
+            if 'password_provider' in self.scan_parameters:
+                self.password_provider = self.scan_parameters['password_provider']
             
             logger.debug(f"start_scan: Parameters - Directory: {scan_dir}, Recursive: {recursive}, "
                         f"Min size: {min_size}, Max size: {max_size}, "
@@ -312,45 +327,114 @@ class PDFScanner(QObject):
             )
             self.finished.emit([])
     
-    def _find_duplicates_with_cache(self, pdf_files: List[str], min_similarity: float, 
+    def _collect_passwords(self, pdf_files: List[str]) -> Dict[str, str]:
+        """Probe files for encryption and ask the user for passwords.
+
+        Args:
+            pdf_files: Files to probe.
+
+        Returns:
+            Mapping of file path to password for encrypted files the user unlocked.
+        """
+        passwords: Dict[str, str] = {}
+        if not self.password_provider:
+            return passwords
+        for file_path in pdf_files:
+            if self._stop_requested:
+                break
+            try:
+                if is_password_protected(file_path):
+                    self.status_updated.emit(
+                        self.tr("scanner.password_required", "Password required: {file}").format(
+                            file=os.path.basename(file_path)
+                        ),
+                        0, len(pdf_files)
+                    )
+                    pwd = self.password_provider(file_path)
+                    if pwd:
+                        passwords[file_path] = pwd
+            except Exception as e:
+                logger.warning(f"Password probe failed for {file_path}: {e}")
+        return passwords
+
+    def _parallel_cache_files(self, pdf_files: List[str],
+                              passwords: Optional[Dict[str, str]] = None) -> None:
+        """Pre-compute cache entries in parallel using a thread pool.
+
+        Args:
+            pdf_files: Files to hash/extract.
+            passwords: Optional mapping of file path to password.
+        """
+        passwords = passwords or {}
+        workers = self.max_workers or min(8, (os.cpu_count() or 4))
+        total = len(pdf_files)
+        done = 0
+        logger.info(f"_parallel_cache_files: hashing {total} files with {workers} workers")
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {
+                pool.submit(self.hash_cache.cache_file, f, False, passwords.get(f)): f
+                for f in pdf_files
+            }
+            for future in as_completed(futures):
+                if self._stop_requested:
+                    pool.shutdown(wait=False, cancel_futures=True)
+                    return
+                done += 1
+                try:
+                    future.result()
+                except Exception as e:
+                    logger.warning(f"Parallel caching failed for {futures[future]}: {e}")
+                if done % max(1, total // 20) == 0 or done == total:
+                    self.progress_updated.emit(done, total, futures[future])
+                    self.status_updated.emit(
+                        self.tr("scanner.processing_cache", "Processing files with cache: {current} of {total}").format(
+                            current=done, total=total
+                        ),
+                        done, total
+                    )
+        gc.collect()
+
+    def _find_duplicates_with_cache(self, pdf_files: List[str], min_similarity: float,
                                    enable_text_compare: bool) -> List[List[str]]:
         """Find duplicates using hash cache for improved performance."""
         duplicates = []
-        
+
+        # Collect passwords for encrypted files
+        self._passwords = self._collect_passwords(pdf_files)
+
         # Emit initial progress
         self.progress_updated.emit(0, len(pdf_files), "")
         self.status_updated.emit(
             self.tr("scanner.processing_cache", "Processing files with cache..."),
             0, len(pdf_files)
         )
-        
+
         if enable_text_compare:
-            # Use content-based duplicate detection with cache
-            # Process files in smaller batches to provide progress updates
-            batch_size = max(1, len(pdf_files) // 20)  # Update progress every ~5%
-            for i in range(0, len(pdf_files), batch_size):
-                if self._stop_requested:
-                    break
-                    
-                batch_end = min(i + batch_size, len(pdf_files))
-                batch_files = pdf_files[i:batch_end]
-                
-                # Update progress
-                self.progress_updated.emit(batch_end, len(pdf_files), batch_files[-1] if batch_files else "")
-                self.status_updated.emit(
-                    self.tr("scanner.processing_cache", "Processing files with cache: {current} of {total}").format(
-                        current=batch_end, total=len(pdf_files)
-                    ),
-                    batch_end, len(pdf_files)
+            # Pre-hash files in parallel — content comparison then hits the cache
+            if not self._stop_requested:
+                self._parallel_cache_files(pdf_files, self._passwords)
+
+            # Compare cached contents — the parallel pre-hash makes this fast, so a
+            # single pass over all files also catches duplicates across old batches
+            self.status_updated.emit(
+                self.tr("scanner.comparing", "Comparing file contents..."),
+                len(pdf_files), len(pdf_files)
+            )
+            if not self._stop_requested:
+                content_groups = self.hash_cache.find_duplicates_by_content(
+                    pdf_files, min_similarity, passwords=self._passwords
                 )
-                
-                # Process this batch
-                content_groups = self.hash_cache.find_duplicates_by_content(batch_files, min_similarity)
-                duplicates.extend(list(content_groups.values()))
-                
-                # Process events to keep UI responsive
-                if hasattr(self, 'thread') and self.thread():
-                    self.thread().msleep(1)  # Small delay to allow UI updates
+                duplicates = list(content_groups.values())
+
+            # Visual comparison for files with no extractable text
+            # (e.g. scanned/image-only PDFs that text comparison cannot match)
+            if not self._stop_requested:
+                textless = self._files_without_text(pdf_files)
+                if len(textless) > 1:
+                    duplicates.extend(
+                        self._find_visual_duplicates(textless, min_similarity)
+                    )
+            gc.collect()
         else:
             # Use hash-based duplicate detection
             hash_groups = self.hash_cache.find_duplicates_by_hash(pdf_files)
@@ -365,41 +449,148 @@ class PDFScanner(QObject):
         
         return duplicates
     
-    def _find_duplicates_traditional(self, pdf_files: List[str], min_similarity: float, 
+    def _files_without_text(self, pdf_files: List[str]) -> List[str]:
+        """Return files whose cached entry has no text hash (image-only PDFs)."""
+        textless = []
+        for f in pdf_files:
+            try:
+                entry = self.hash_cache.get_cached_entry(f)
+                if entry is not None and not entry.text_hash:
+                    textless.append(f)
+            except Exception:
+                continue
+        return textless
+
+    def _find_visual_duplicates(self, pdf_files: List[str],
+                                min_similarity: float) -> List[List[str]]:
+        """Group image-only PDFs by visual (perceptual hash) similarity.
+
+        Args:
+            pdf_files: Files with no extractable text.
+            min_similarity: Minimum visual similarity threshold.
+
+        Returns:
+            List of duplicate groups (lists of file paths).
+        """
+        from .pdf_analyzer import PDFAnalyzer
+        analyzer = PDFAnalyzer(self.text_processor)
+        workers = self.max_workers or min(8, (os.cpu_count() or 4))
+
+        self.status_updated.emit(
+            self.tr("scanner.visual_compare", "Comparing visual content of {} files").format(
+                len(pdf_files)
+            ),
+            0, len(pdf_files)
+        )
+
+        hashes: Dict[str, Any] = {}
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {
+                pool.submit(analyzer.visual_hash, f, self._passwords.get(f)): f
+                for f in pdf_files
+            }
+            for future in as_completed(futures):
+                if self._stop_requested:
+                    pool.shutdown(wait=False, cancel_futures=True)
+                    return []
+                try:
+                    hashes[futures[future]] = future.result()
+                except Exception:
+                    hashes[futures[future]] = None
+
+        # Greedy grouping by pairwise visual similarity
+        groups: List[List[str]] = []
+        assigned = set()
+        for i, f in enumerate(pdf_files):
+            if f in assigned or hashes.get(f) is None:
+                continue
+            group = [f]
+            for other in pdf_files[i + 1:]:
+                if other in assigned or hashes.get(other) is None:
+                    continue
+                if analyzer.visual_similarity(hashes[f], hashes[other]) >= min_similarity:
+                    group.append(other)
+                    assigned.add(other)
+            if len(group) > 1:
+                groups.append(group)
+                assigned.add(f)
+        gc.collect()
+        return groups
+
+    def _find_duplicates_traditional(self, pdf_files: List[str], min_similarity: float,
                                     enable_text_compare: bool) -> List[List[str]]:
         """Find duplicates using traditional method without cache."""
         logger.debug(f"_find_duplicates_traditional: Starting with {len(pdf_files)} files")
         duplicates = []
-        
+
+        # Collect passwords for encrypted files
+        self._passwords = self._collect_passwords(pdf_files)
+
         try:
+            # Pre-extract all texts once, in parallel — O(n) extractions instead of O(n²)
+            texts: Dict[str, str] = {}
+            if enable_text_compare:
+                workers = self.max_workers or min(8, (os.cpu_count() or 4))
+                total = len(pdf_files)
+                done = 0
+                with ThreadPoolExecutor(max_workers=workers) as pool:
+                    futures = {
+                        pool.submit(
+                            self.text_processor.extract_text, f, self._passwords.get(f)
+                        ): f
+                        for f in pdf_files
+                    }
+                    for future in as_completed(futures):
+                        if self._stop_requested:
+                            pool.shutdown(wait=False, cancel_futures=True)
+                            return []
+                        f = futures[future]
+                        done += 1
+                        try:
+                            texts[f] = future.result()
+                        except Exception as e:
+                            logger.warning(f"Text extraction failed for {f}: {e}")
+                            texts[f] = ""
+                        self.progress_updated.emit(done, total, f)
+                        self.status_updated.emit(
+                            self.tr("scanner.processing", "Processing {current} of {total}: {file}").format(
+                                current=done, total=total, file=os.path.basename(f)
+                            ),
+                            done, total
+                        )
+                gc.collect()
+            else:
+                for i, file_path in enumerate(pdf_files, 1):
+                    if self._stop_requested:
+                        break
+                    self.progress_updated.emit(i, len(pdf_files), file_path)
+                    self.status_updated.emit(
+                        self.tr("scanner.processing", "Processing {current} of {total}: {file}").format(
+                            current=i, total=len(pdf_files), file=os.path.basename(file_path)
+                        ),
+                        i, len(pdf_files)
+                    )
+
             for i, file_path in enumerate(pdf_files, 1):
                 if self._stop_requested:
                     logger.info("_find_duplicates_traditional: Scan stopped by user")
                     self.status_updated.emit(
-                        self.tr("scanner.stopped", "Scan stopped"), 
+                        self.tr("scanner.stopped", "Scan stopped"),
                         i, len(pdf_files)
                     )
                     break
-                    
-                # Update progress
-                self.progress_updated.emit(i, len(pdf_files), file_path)
-                self.status_updated.emit(
-                    self.tr("scanner.processing", "Processing {current} of {total}: {file}").format(
-                        current=i, total=len(pdf_files), file=os.path.basename(file_path)
-                    ),
-                    i, len(pdf_files)
-                )
-                
+
                 try:
                     # Check if this file is a duplicate of any processed file
                     is_duplicate = False
                     for group in duplicates:
                         if enable_text_compare:
-                            # Compare text content
+                            # Compare pre-extracted text content
                             try:
-                                logger.debug(f"_find_duplicates_traditional: Comparing text content for {file_path}")
-                                text1 = self.text_processor.extract_text(file_path)
-                                text2 = self.text_processor.extract_text(group[0])
+                                text1 = texts.get(file_path, "")
+                                text2 = texts.get(group[0], "")
+                                if not text1 or not text2:
+                                    continue
                                 similarity = self.text_processor.compare_texts(text1, text2)
                                 
                                 if similarity >= min_similarity:

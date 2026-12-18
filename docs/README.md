@@ -160,7 +160,7 @@ This project is licensed under the GNU General Public License v3.0. See the [LIC
 ## 🙏 Acknowledgments
 
 - Thanks to all the contributors who have helped improve this project
-- The open-source libraries that make this project possible: PyQt6, PyMuPDF, Wand, and many others
+- The open-source libraries that make this project possible: PySide6, PyMuPDF, Wand, and many others
 - Our users for their valuable feedback and bug reports
 
 ## 📞 Support

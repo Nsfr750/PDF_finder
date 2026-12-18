@@ -91,7 +91,7 @@ This project is licensed under the GNU General Public License v3.0. See the [LIC
 ## 🙏 Acknowledgments
 
 - Thanks to all contributors who have helped improve this project
-- The open-source libraries that make this project possible: PyQt6, PyMuPDF, Wand, and many others
+- The open-source libraries that make this project possible: PySide6, PyMuPDF, Wand, and many others
 
 ## 📞 Support
 
@@ -100,4 +100,4 @@ This project is licensed under the GNU General Public License v3.0. See the [LIC
 
 ---
 
-© Copyright 2025 Nsfr750 - All rights reserved
+© Copyright 2025-2026 Nsfr750 - All rights reserved

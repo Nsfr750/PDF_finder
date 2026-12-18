@@ -4,10 +4,10 @@ Toolbar implementation for PDF Duplicate Finder.
 import logging
 from typing import Optional, Dict
 
-from PyQt6.QtCore import Qt, QCoreApplication, QSize
-from PyQt6.QtGui import QAction, QIcon
-from PyQt6.QtWidgets import QToolBar, QWidget, QStyle, QApplication
-from PyQt6.QtWidgets import QSizePolicy
+from PySide6.QtCore import Qt, QCoreApplication, QSize
+from PySide6.QtGui import QAction, QIcon
+from PySide6.QtWidgets import QToolBar, QWidget, QStyle, QApplication
+from PySide6.QtWidgets import QSizePolicy
 
 # Import language manager
 from ..lang.lang_manager import SimpleLanguageManager

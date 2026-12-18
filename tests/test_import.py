@@ -12,9 +12,9 @@ MODULES = [
 
 
 def test_pyqt6_imports():
-    """Check that PyQt6 imports correctly."""
-    from PyQt6.QtCore import Qt  # noqa: F401
-    from PyQt6.QtWidgets import QApplication  # noqa: F401
+    """Check that PySide6 imports correctly."""
+    from PySide6.QtCore import Qt  # noqa: F401
+    from PySide6.QtWidgets import QApplication  # noqa: F401
 
 
 @pytest.mark.parametrize("module_name", MODULES)

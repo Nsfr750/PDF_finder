@@ -2,14 +2,14 @@
 Settings dialog for PDF Duplicate Finder.
 """
 import logging
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
     QTabWidget, QWidget, QFormLayout, QSpinBox, QCheckBox,
     QComboBox, QFileDialog, QLineEdit, QMessageBox, QGroupBox,
     QDialogButtonBox
 )
-from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtGui import QIcon
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QIcon
 from ..lang.lang_manager import SimpleLanguageManager
 
 # Import settings
@@ -21,9 +21,9 @@ logger = logging.getLogger(__name__)
 class SettingsDialog(QDialog):
     """Settings dialog for the application."""
     
-    settings_changed = pyqtSignal()
-    requires_restart = pyqtSignal()
-    language_changed = pyqtSignal(str)
+    settings_changed = Signal()
+    requires_restart = Signal()
+    language_changed = Signal(str)
     
     def __init__(self, parent=None, language_manager=None):
         """Initialize the settings dialog.
@@ -269,7 +269,25 @@ class SettingsDialog(QDialog):
             cache_layout.addRow(self.tr("settings.memory_cache_size"), self.memory_cache_size)
             
             layout.addRow(cache_group)
-            
+
+            # Scanning / performance settings
+            scan_group = QGroupBox(self.tr("settings.scanning_group", "Scanning"))
+            scan_layout = QFormLayout(scan_group)
+
+            self.max_workers = QSpinBox()
+            self.max_workers.setRange(0, 64)
+            self.max_workers.setValue(0)
+            self.max_workers.setSpecialValueText(
+                self.tr("settings.auto_workers", "Auto")
+            )
+            self.max_workers.setSuffix(" " + self.tr("settings.threads", "threads"))
+            scan_layout.addRow(
+                self.tr("settings.max_workers", "Thread pool size:"),
+                self.max_workers
+            )
+
+            layout.addRow(scan_group)
+
             # Connect cache directory browse button
             self.cache_dir_browse.clicked.connect(self._browse_cache_dir)
             
@@ -383,6 +401,7 @@ class SettingsDialog(QDialog):
             self.max_cache_size.setValue(settings.get('max_cache_size', 10000))
             self.cache_ttl_days.setValue(settings.get('cache_ttl_days', 30))
             self.memory_cache_size.setValue(settings.get('memory_cache_size', 1000))
+            self.max_workers.setValue(int(settings.get('scanning.max_workers', 0) or 0))
             
             logger.debug("Settings loaded")
             
@@ -419,6 +438,7 @@ class SettingsDialog(QDialog):
             settings.set('max_cache_size', self.max_cache_size.value())
             settings.set('cache_ttl_days', self.cache_ttl_days.value())
             settings.set('memory_cache_size', self.memory_cache_size.value())
+            settings.set('scanning.max_workers', self.max_workers.value())
             
             logger.debug("Settings saved successfully")
             return True

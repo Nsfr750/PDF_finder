@@ -4,6 +4,9 @@ Script to clean __pycache__ directories and .pyc files.
 
 This script recursively finds and removes all __pycache__ directories
 and .pyc files from the project directory and its subdirectories.
+
+Lives in installer-script/, so the default target is the project root
+(the parent of this script's directory).
 """
 
 import os
@@ -12,14 +15,25 @@ import sys
 import argparse
 from pathlib import Path
 
+# Project root = parent of the installer-script directory containing this file
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
 
 def get_logger():
     """Get a simple logger for the script."""
     import logging
-    
+
+    # Force UTF-8 on console streams (e.g. non-ASCII paths on Windows cp1252)
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            if stream is not None and hasattr(stream, 'reconfigure'):
+                stream.reconfigure(encoding='utf-8', errors='replace')
+        except Exception:
+            pass
+
     logger = logging.getLogger('clean_pycache')
     logger.setLevel(logging.INFO)
-    
+
     if not logger.handlers:
         handler = logging.StreamHandler(sys.stdout)
         formatter = logging.Formatter(
@@ -165,7 +179,7 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  %(prog)s                    # Clean current directory
+  %(prog)s                    # Clean the project root (default)
   %(prog)s /path/to/project   # Clean specific directory
   %(prog)s --dry-run          # Show what would be deleted
   %(prog)s --verbose          # Show detailed output
@@ -177,8 +191,8 @@ Examples:
     parser.add_argument(
         'directory',
         nargs='?',
-        default='.',
-        help='Directory to clean (default: current directory)'
+        default=str(PROJECT_ROOT),
+        help='Directory to clean (default: project root)'
     )
     
     parser.add_argument(

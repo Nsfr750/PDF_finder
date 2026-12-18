@@ -1,7 +1,7 @@
-from PyQt6.QtWidgets import (QDialog, QVBoxLayout, QLabel, QPushButton, 
+from PySide6.QtWidgets import (QDialog, QVBoxLayout, QLabel, QPushButton, 
                              QHBoxLayout, QTextBrowser, QApplication)
-from PyQt6.QtCore import Qt, QSize, QUrl, QT_VERSION_STR, PYQT_VERSION_STR
-from PyQt6.QtGui import QPixmap, QIcon, QDesktopServices
+from PySide6.QtCore import Qt, QSize, QUrl, qVersion, __version__ as PYSIDE_VERSION_STR
+from PySide6.QtGui import QPixmap, QIcon, QDesktopServices
 from ..utils.version import get_version
 # Import language manager
 from ..lang.lang_manager import SimpleLanguageManager
@@ -288,8 +288,8 @@ class AboutDialog(QDialog):
             f"<b>Core Count:</b> {core_count} ({physical_cores} physical cores)<br>",
             f"<b>RAM:</b> {total_ram:.2f} GB ({available_ram:.2f} GB available)<br>",
             f"<b>Python:</b> {platform.python_version()}<br>",
-            f"<b>Qt:</b> {QT_VERSION_STR}<br>",
-            f"<b>PyQt:</b> {PYQT_VERSION_STR}<br>",
+            f"<b>Qt:</b> {qVersion()}<br>",
+            f"<b>PySide6:</b> {PYSIDE_VERSION_STR}<br>",
             f"<b>Wand:</b> {wand_version}<br>",
             f"<b>ImageMagick:</b> {imagemagick_version}<br>",
             f"<b>Ghostscript:</b> {ghostscript_version}<br>"

@@ -8,14 +8,14 @@ from typing import Callable, Optional, Dict, Any
 import threading
 from datetime import datetime
 
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QMainWindow, QFileDialog, QMenu, QWidget, QVBoxLayout, 
     QHBoxLayout, QSplitter, QListWidget, QLabel, QToolBar,
     QStatusBar, QApplication, QMenuBar, QFrame, QMessageBox, QDialog,
-    QProgressBar, QListWidgetItem
+    QProgressBar, QListWidgetItem, QPushButton
 )
-from PyQt6.QtGui import QAction, QActionGroup, QIcon, QPixmap
-from PyQt6.QtCore import pyqtSignal as Signal, QObject, QTimer, Qt
+from PySide6.QtGui import QAction, QActionGroup, QIcon, QPixmap
+from PySide6.QtCore import Signal, QObject, QTimer, Qt
 
 # Import language manager
 from ..lang.lang_manager import SimpleLanguageManager
@@ -30,6 +30,7 @@ from .ui import MainUI
 from .settings_dialog import SettingsDialog
 from .PDF_viewer import show_pdf_viewer
 from ..utils.scanner import PDFScanner
+from ..utils.drag_drop import FileDropHandler
 
 class MainWindow(QMainWindow):
     """Base main window class with internationalization support."""
@@ -376,12 +377,61 @@ class MainWindow(QMainWindow):
         self.progress_bar.setMinimum(0)
         self.progress_bar.setMaximum(100)
         self.status_bar.addPermanentWidget(self.progress_bar, 1)
+        # Exit button at bottom right of the status bar
+        self.exit_button = QPushButton(self.language_manager.tr("common.exit", "Exit"))
+        self.exit_button.setStyleSheet(
+            "background-color: #d32f2f; color: white; padding: 4px 16px;"
+        )
+        self.exit_button.setStatusTip(
+            self.language_manager.tr("common.exit_tip", "Exit the application")
+        )
+        self.exit_button.clicked.connect(self.close)
+        self.status_bar.addPermanentWidget(self.exit_button)
         
+        # Enable drag-and-drop of folders and PDF files onto the window
+        self.drop_handler = FileDropHandler(self)
+        self.drop_handler.set_file_drop_callback(self._on_dropped_paths)
+
         # Connect signals
         self.setup_connections()
-        
+
         # Apply initial settings
         self.apply_settings()
+
+    def dragEnterEvent(self, event):
+        """Delegate drag-enter to the drop handler."""
+        self.drop_handler.dragEnterEvent(event)
+
+    def dragMoveEvent(self, event):
+        """Delegate drag-move to the drop handler."""
+        self.drop_handler.dragMoveEvent(event)
+
+    def dropEvent(self, event):
+        """Delegate drop to the drop handler."""
+        self.drop_handler.dropEvent(event)
+
+    def _on_dropped_paths(self, paths):
+        """Handle dropped folders/PDF files: scan the dropped folder or the
+        parent directory of the dropped PDF files.
+
+        Args:
+            paths: List of local paths (directories and/or .pdf files).
+        """
+        try:
+            dirs = [p for p in paths if os.path.isdir(p)]
+            pdfs = [p for p in paths if p.lower().endswith('.pdf')]
+            if dirs:
+                target = dirs[0]
+            elif pdfs:
+                target = os.path.dirname(pdfs[0])
+            else:
+                return
+            self.status_bar.showMessage(
+                self.language_manager.tr("ui.dropped_scan", "Scanning dropped: {}").format(target)
+            )
+            self.scan_folder(target)
+        except Exception as e:
+            logger.error(f"Error handling dropped paths: {e}", exc_info=True)
     
     def apply_settings(self):
         """Apply initial settings to the main window."""
@@ -990,7 +1040,7 @@ class MainWindow(QMainWindow):
             
             # Create and start scan thread
             logger.debug("_start_scan: Creating scan thread")
-            from PyQt6.QtCore import QThread
+            from PySide6.QtCore import QThread
             self._scan_thread = QThread()
             self._scanner.moveToThread(self._scan_thread)
             logger.debug("_start_scan: Scanner moved to thread")

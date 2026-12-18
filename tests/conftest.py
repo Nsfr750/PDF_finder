@@ -2,7 +2,7 @@
 import os
 
 import pytest
-from PyQt6.QtWidgets import QDialog
+from PySide6.QtWidgets import QDialog
 
 
 @pytest.fixture(autouse=True)

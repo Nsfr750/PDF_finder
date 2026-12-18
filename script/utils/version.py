@@ -24,13 +24,16 @@ __description__ = "A tool to find and manage duplicate PDF files on your compute
 
 # Dependencies
 __requires__ = [
-    "PyQt6>=6.4.0",
-    "PyMuPDF>=1.21.0",
+    "PySide6>=6.6.0",
+    "PyMuPDF>=1.24.3",
     "wand>=0.6.10",
-    "PyPDF2>=3.0.0",
-    "pdf2image>=1.17.0",
-    "imagehash>=4.3.1",
-    "python-dotenv>=0.19.0",
+    "numpy>=1.24.0",
+    "opencv-python-headless>=4.9.0",
+    "qrcode>=7.4.2",
+    "requests>=2.31.0",
+    "send2trash>=1.8.2",
+    "openpyxl>=3.1.0",
+    "psutil>=5.9.8",
     "tqdm>=4.64.0"
 ]
 
@@ -91,7 +94,7 @@ __changelog__ = """
 - Visual feedback for selection actions
 
 ### Fixed
-- QAction import issue in PyQt6
+- QAction import issue in PySide6
 - Improved UI responsiveness during file operations
 
 ## [2.11.0] - 2025-08-23

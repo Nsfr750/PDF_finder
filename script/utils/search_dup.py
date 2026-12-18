@@ -5,9 +5,9 @@ import os
 from typing import List, Dict, Any, Optional
 from pathlib import Path
 
-from PyQt6.QtCore import Qt, QAbstractItemModel, QModelIndex, QSize
-from PyQt6.QtGui import QIcon, QPainter, QPalette, QColor
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import Qt, QAbstractItemModel, QModelIndex, QSize
+from PySide6.QtGui import QIcon, QPainter, QPalette, QColor
+from PySide6.QtWidgets import (
     QTreeView, QStyledItemDelegate, QStyleOptionViewItem, QApplication, QStyle,
     QAbstractItemView, QHeaderView
 )

@@ -6,7 +6,7 @@ This provides a straightforward way to handle language switching.
 import logging
 import os
 from typing import Dict, Optional, Any
-from PyQt6.QtCore import QObject, pyqtSignal
+from PySide6.QtCore import QObject, Signal
 
 logger = logging.getLogger(__name__)
 
@@ -14,7 +14,7 @@ class SimpleLanguageManager(QObject):
     """Simple language manager for the application."""
 
     # Signal emitted when the language is changed
-    language_changed = pyqtSignal(str)
+    language_changed = Signal(str)
 
     def __init__(self, default_lang: str = 'en', parent: Optional[QObject] = None):
         """Initialize the language manager.

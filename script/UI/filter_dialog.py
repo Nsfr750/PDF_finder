@@ -1,16 +1,16 @@
 """Filter dialog for PDF scanning options."""
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
     QGroupBox, QCheckBox, QSpinBox, QDoubleSpinBox, QLineEdit,
     QFormLayout, QDialogButtonBox, QDateEdit, QSizePolicy
 )
-from PyQt6.QtCore import Qt, QDate, pyqtSignal
+from PySide6.QtCore import Qt, QDate, Signal
 from datetime import datetime, timedelta
 
 class FilterDialog(QDialog):
     """Dialog for setting up PDF scanning filters."""
     
-    filters_changed = pyqtSignal()
+    filters_changed = Signal()
     
     def __init__(self, parent=None):
         """Initialize the filter dialog."""

@@ -89,7 +89,7 @@ The following security aspects are within the scope of this security policy:
 The following are considered out of scope for this security policy:
 
 - **Third-party Dependencies**
-  - Vulnerabilities in PyQt6, PyMuPDF, or other dependencies
+  - Vulnerabilities in PySide6, PyMuPDF, or other dependencies
   - Issues in Ghostscript or Tesseract installations
   - Operating system level vulnerabilities
 

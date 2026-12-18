@@ -7,15 +7,15 @@ including viewing cache statistics, clearing cache, and configuring cache settin
 import os
 from pathlib import Path
 from typing import Dict, Any, Optional
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, 
     QGroupBox, QFormLayout, QSpinBox, QCheckBox, QLineEdit,
     QFileDialog, QMessageBox, QProgressBar, QTableWidget, 
     QTableWidgetItem, QHeaderView, QTabWidget, QWidget,
     QSplitter, QTextEdit, QFrame
 )
-from PyQt6.QtCore import Qt, QTimer, pyqtSignal
-from PyQt6.QtGui import QFont
+from PySide6.QtCore import Qt, QTimer, Signal
+from PySide6.QtGui import QFont
 
 from ..utils.hash_cache import HashCache
 
@@ -24,8 +24,8 @@ class CacheManagerDialog(QDialog):
     Dialog for managing PDF hash cache settings and operations.
     """
     
-    cache_cleared = pyqtSignal()
-    settings_changed = pyqtSignal(dict)
+    cache_cleared = Signal()
+    settings_changed = Signal(dict)
     
     def __init__(self, hash_cache: Optional[HashCache] = None, 
                  current_settings: Optional[Dict[str, Any]] = None,

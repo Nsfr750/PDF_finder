@@ -12,8 +12,8 @@ from pathlib import Path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'script'))
 
 from script.utils.delete import delete_files
-from PyQt6.QtWidgets import QApplication, QMessageBox
-from PyQt6.QtCore import Qt
+from PySide6.QtWidgets import QApplication, QMessageBox
+from PySide6.QtCore import Qt
 
 def test_file_deletion():
     """Test the file deletion functionality."""
@@ -75,7 +75,7 @@ def test_file_list_item_data():
     print("\nTesting QListWidgetItem data storage...")
     
     try:
-        from PyQt6.QtWidgets import QListWidgetItem
+        from PySide6.QtWidgets import QListWidgetItem
         
         # Create a test item
         test_path = "C:\\test\\example.pdf"

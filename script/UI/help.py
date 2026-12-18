@@ -5,10 +5,10 @@ This module provides a help dialog for the PDF Duplicate Finder application.
 It includes support for multiple languages and a clean, modern interface.
 """
 
-from PyQt6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QTextBrowser, 
+from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QTextBrowser, 
                              QPushButton, QWidget, QFrame)
-from PyQt6.QtCore import Qt, QUrl, pyqtSignal as Signal, QSize
-from PyQt6.QtGui import QDesktopServices
+from PySide6.QtCore import Qt, QUrl, Signal, QSize
+from PySide6.QtGui import QDesktopServices
 import os
 
 # Import application logger

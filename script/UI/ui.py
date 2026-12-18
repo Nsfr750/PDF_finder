@@ -2,15 +2,15 @@
 UI components for PDF Duplicate Finder.
 """
 import os
-from PyQt6.QtWidgets import (
+from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QSplitter, 
     QListWidget, QLabel, QFrame, QStatusBar, QTreeWidget,
     QTreeWidgetItem, QHeaderView, QSizePolicy, QMenuBar, QToolBar,
     QApplication, QTabWidget, QStackedWidget, QMenu, QPushButton, QListWidgetItem,
     QStyle
 )
-from PyQt6.QtCore import Qt, QSize, pyqtSignal
-from PyQt6.QtGui import QAction, QIcon
+from PySide6.QtCore import Qt, QSize, Signal
+from PySide6.QtGui import QAction, QIcon
 
 # Import language manager
 from script.lang.lang_manager import SimpleLanguageManager
@@ -22,7 +22,7 @@ class MainUI(QWidget):
     """Main UI components for the application."""
     
     # Signal emitted when delete selected is requested
-    delete_selected = pyqtSignal()
+    delete_selected = Signal()
     
     def __init__(self, parent=None, language_manager=None):
         """Initialize the UI components.
@@ -156,12 +156,14 @@ class MainUI(QWidget):
         # Create the tree widget for duplicates
         self.duplicates_tree = QTreeWidget()
         self.duplicates_tree.setHeaderLabels([
-            self.tr("File"), 
-            self.tr("Size"), 
-            self.tr("Modified"), 
-            self.tr("Similarity")
+            self.tr("File"),
+            self.tr("Size"),
+            self.tr("Modified"),
+            self.tr("Similarity"),
+            self.tr("Tags")
         ])
-        self.duplicates_tree.setColumnCount(4)
+        self.duplicates_tree.setColumnCount(5)
+        self.duplicates_tree.setIconSize(QSize(32, 40))
         self.duplicates_tree.setSortingEnabled(True)
         self.duplicates_tree.setAlternatingRowColors(True)
         self.duplicates_tree.setAnimated(True)
@@ -178,6 +180,7 @@ class MainUI(QWidget):
         header.setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)  # Size
         header.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)  # Modified
         header.setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)  # Similarity
+        header.setSectionResizeMode(4, QHeaderView.ResizeMode.ResizeToContents)  # Tags
         
         tab2_layout.addWidget(self.duplicates_tree)
         
@@ -227,6 +230,18 @@ class MainUI(QWidget):
         # Add separator
         menu.addSeparator()
         
+        # Tag actions
+        if selected_items:
+            add_tag_action = QAction(self.tr("Add Tag"), self)
+            add_tag_action.triggered.connect(lambda: self._tag_selected_files(widget))
+            menu.addAction(add_tag_action)
+
+            remove_tag_action = QAction(self.tr("Remove Tag"), self)
+            remove_tag_action.triggered.connect(lambda: self._untag_selected_files(widget))
+            menu.addAction(remove_tag_action)
+
+            menu.addSeparator()
+
         # Add delete action if items are selected
         if selected_items:
             delete_action = QAction(self.tr("Delete Selected"), self)
@@ -242,6 +257,101 @@ class MainUI(QWidget):
         
         menu.exec(widget.viewport().mapToGlobal(position))
     
+    def _decorate_file_item(self, item, file_path):
+        """Set thumbnail icon and tags on a duplicates-tree file item.
+
+        Args:
+            item: QTreeWidgetItem to decorate.
+            file_path: Normalized path of the PDF file.
+        """
+        try:
+            from script.utils.tags import tag_store
+            item.setText(4, ", ".join(tag_store.get_tags(file_path)))
+        except Exception:
+            pass
+        try:
+            if not hasattr(self, '_thumb_cache'):
+                self._thumb_cache = {}
+            if file_path not in self._thumb_cache:
+                from script.utils.pdf_analyzer import render_thumbnail
+                from PySide6.QtGui import QPixmap
+                png = render_thumbnail(file_path, size=40)
+                pix = QPixmap()
+                pix.loadFromData(png) if png else None
+                self._thumb_cache[file_path] = QIcon(pix) if png and not pix.isNull() else None
+            icon = self._thumb_cache[file_path]
+            if icon is not None:
+                item.setIcon(0, icon)
+        except Exception:
+            pass
+
+    def _selected_file_paths(self, widget):
+        """Collect file paths from selected items of file_list/duplicates_tree."""
+        paths = []
+        try:
+            if widget == self.file_list:
+                for it in widget.selectedItems():
+                    p = it.data(Qt.ItemDataRole.UserRole)
+                    if p:
+                        paths.append(p)
+            else:
+                for it in widget.selectedItems():
+                    p = it.data(0, Qt.ItemDataRole.UserRole)
+                    if isinstance(p, str) and os.path.isfile(p):
+                        paths.append(p)
+        except Exception:
+            pass
+        return paths
+
+    def _refresh_tags_column(self):
+        """Reload the Tags column for all items in the duplicates tree."""
+        try:
+            from script.utils.tags import tag_store
+            root = self.duplicates_tree.invisibleRootItem()
+            for i in range(root.childCount()):
+                group = root.child(i)
+                for j in range(group.childCount()):
+                    item = group.child(j)
+                    p = item.data(0, Qt.ItemDataRole.UserRole)
+                    if isinstance(p, str):
+                        item.setText(4, ", ".join(tag_store.get_tags(p)))
+        except Exception:
+            pass
+
+    def _tag_selected_files(self, widget):
+        """Prompt for a tag and apply it to all selected files."""
+        from PySide6.QtWidgets import QInputDialog
+        paths = self._selected_file_paths(widget)
+        if not paths:
+            return
+        from script.utils.tags import tag_store
+        tag, ok = QInputDialog.getText(
+            self, self.tr("Add Tag"),
+            self.tr("Tag for {} file(s):").format(len(paths)),
+            text=", ".join(tag_store.get_tags(paths[0]))
+        )
+        if ok and tag.strip():
+            for p in paths:
+                for t in tag.split(','):
+                    tag_store.add_tag(p, t)
+            self._refresh_tags_column()
+
+    def _untag_selected_files(self, widget):
+        """Prompt for a tag and remove it from all selected files."""
+        from PySide6.QtWidgets import QInputDialog
+        paths = self._selected_file_paths(widget)
+        if not paths:
+            return
+        from script.utils.tags import tag_store
+        tag, ok = QInputDialog.getItem(
+            self, self.tr("Remove Tag"), self.tr("Tag to remove:"),
+            tag_store.all_tags(), 0, True
+        )
+        if ok and tag.strip():
+            for p in paths:
+                tag_store.remove_tag(p, tag.strip())
+            self._refresh_tags_column()
+
     def on_recent_file_double_clicked(self, item):
         """Handle double-click on a recent file."""
         file_path = item.data(Qt.ItemDataRole.UserRole)
@@ -398,7 +508,7 @@ class MainUI(QWidget):
             self.file_list.clear()  # Clear the file list in tab1
             
             if not duplicates:
-                no_duplicates = QTreeWidgetItem([self.tr("No duplicate files found."), "", "", ""])
+                no_duplicates = QTreeWidgetItem([self.tr("No duplicate files found."), "", "", "", ""])
                 self.duplicates_tree.addTopLevelItem(no_duplicates)
                 # Add a message item to the file list
                 no_files_item = QListWidgetItem(self.tr("No duplicate files found."))
@@ -426,7 +536,7 @@ class MainUI(QWidget):
                         if isinstance(file_info, str):
                             # If file_info is a string, treat it as the path
                             file_path = os.path.normpath(file_info)
-                            file_item = QTreeWidgetItem([file_path, "", "", ""])
+                            file_item = QTreeWidgetItem([file_path, "", "", "", ""])
                             # Store file path in UserRole for delete function
                             file_item.setData(0, Qt.ItemDataRole.UserRole, file_path)
                             valid_files += 1
@@ -437,7 +547,8 @@ class MainUI(QWidget):
                                 file_path,
                                 self._format_file_size(file_info.get('size', 0)),
                                 self._format_timestamp(file_info.get('modified', 0)),
-                                f"{file_info.get('similarity', 0) * 100:.1f}%" if 'similarity' in file_info else ""
+                                f"{file_info.get('similarity', 0) * 100:.1f}%" if 'similarity' in file_info else "",
+                                ""
                             ])
                             # Store file path in UserRole for delete function
                             file_item.setData(0, Qt.ItemDataRole.UserRole, file_path)
@@ -446,6 +557,9 @@ class MainUI(QWidget):
                             logger.warning(f"Unknown file_info type: {type(file_info)}")
                             continue
                         
+                        # Thumbnail and tags
+                        self._decorate_file_item(file_item, file_path)
+
                         # Add the file to the group
                         group_item.addChild(file_item)
                         

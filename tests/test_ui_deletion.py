@@ -11,8 +11,8 @@ from pathlib import Path
 # Add the script directory to the path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'script'))
 
-from PyQt6.QtWidgets import QApplication, QListWidget, QListWidgetItem, QPushButton, QVBoxLayout, QWidget, QMessageBox
-from PyQt6.QtCore import Qt
+from PySide6.QtWidgets import QApplication, QListWidget, QListWidgetItem, QPushButton, QVBoxLayout, QWidget, QMessageBox
+from PySide6.QtCore import Qt
 
 def test_ui_workflow():
     """Test the UI workflow for file deletion."""

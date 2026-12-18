@@ -269,7 +269,7 @@ pytest tests/integration/
 | Component | Minimum Version | Recommended Version |
 |-----------|-----------------|---------------------|
 | Python | 3.8 | 3.10+ |
-| PyQt6 | 6.0.0 | 6.6.0+ |
+| PySide6 | 6.0.0 | 6.6.0+ |
 | PyMuPDF | 1.24.3 | 1.24.3+ |
 | Ghostscript | 9.50 | 10.0+ |
 | Tesseract | 4.0.0 | 5.3.0+ |

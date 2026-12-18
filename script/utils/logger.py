@@ -70,7 +70,16 @@ def setup_logger(name: str = 'PDFDuplicateFinder',
     # Convert string log level to logging constant if needed
     if isinstance(log_level, str):
         log_level = LOG_LEVELS.get(log_level.upper(), logging.INFO)
-    
+
+    # Force UTF-8 on console streams so non-ASCII log output
+    # (e.g. translated strings) does not fail on Windows cp1252
+    for stream in (sys.stdout, sys.stderr, sys.__stdout__, sys.__stderr__):
+        try:
+            if stream is not None and hasattr(stream, 'reconfigure'):
+                stream.reconfigure(encoding='utf-8', errors='replace')
+        except Exception:
+            pass
+
     # Create logger
     logger = logging.getLogger(name)
     logger.setLevel(log_level)

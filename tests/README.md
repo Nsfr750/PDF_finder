@@ -26,7 +26,7 @@ pytest tests/test_import.py -v
 
 | File                        | Description                                                                  |
 |-----------------------------|------------------------------------------------------------------------------|
-| `test_import.py`            | Verifies that PyQt6 and all core application modules import correctly        |
+| `test_import.py`            | Verifies that PySide6 and all core application modules import correctly        |
 | `test_settings.py`          | Checks settings/configuration paths and constants                            |
 | `test_logger.py`            | Validates the logging system configuration                                   |
 | `test_updates.py`           | Tests the update-check configuration                                         |

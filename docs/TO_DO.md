@@ -36,6 +36,21 @@
 - [x] **Code Cleanup**
   - [x] Remove dead modules: `gest_scan.py`, `advanced_scan.py`, `advanced_scanner.py`
 
+- [x] **Performance Enhancements**
+  - [x] Implement content-based similarity scoring beyond simple text comparison
+  - [x] Add support for password-protected PDFs (with user prompt)
+  - [x] Implement parallel processing for large PDF collections
+  - [x] Add configurable thread pool size
+  - [x] Optimize memory usage during batch operations
+  - [x] Add drag-and-drop support for folders and files
+  - [x] Implement file preview thumbnails in the file list
+  - [x] Implement file tagging and categorization system
+  - [x] Generate comprehensive duplicate reports with statistics
+  - [x] Export reports in multiple formats (PDF, Excel, HTML)
+  - [x] Add visualization charts for duplicate analysis
+  - [x] Implement scheduled scanning and reporting
+  - [x] Added scheduled scanning capabilities
+
 ## ✅ Completed in v3.0.0 (September 2025)
 
 ### 🎉 Major Release - Critical Bug Fixes and System Improvements
@@ -68,7 +83,7 @@
     - [x] Add detailed logging for deletion operations and UI updates
     - [x] Resolve issue where only one selected file was being removed from UI even when multiple files were successfully deleted
   - [x] Add maintenance script for cleaning Python cache files
-    - [x] Create script/clean_pycache.py with comprehensive cleanup functionality
+    - [x] Create installer-script/clean_pycache.py with comprehensive cleanup functionality
     - [x] Include support for dry-run mode, verbose output, and selective cleaning
     - [x] Add command-line interface with multiple options and help documentation
 
@@ -119,44 +134,16 @@
 
 ## 🔄 Planned for Future Versions
 
-### 🚀 Version 3.2.0 (deferred from 3.1.0)
+### 🚀 Version 3.2.0
 
-#### High Priority Features
-
-- [ ] **Advanced PDF Analysis**
-  - [ ] Add OCR support for scanned PDFs using Tesseract
-  - [ ] Implement content-based similarity scoring beyond simple text comparison
-  - [ ] Add support for password-protected PDFs (with user prompt)
-
-#### Performance Enhancements
-
-- [ ] **Multi-threading Improvements**
-  - [ ] Implement parallel processing for large PDF collections
-  - [ ] Add configurable thread pool size
-  - [ ] Optimize memory usage during batch operations
-
-#### User Interface Improvements
-
-- [ ] **Enhanced File Management**
-  - [ ] Add drag-and-drop support for folders and files
-  - [ ] Implement file preview thumbnails in the file list
-  - [ ] Implement file tagging and categorization system
+- [ ] Add OCR support for scanned PDFs using Tesseract
 
 ### 🎯 Version 3.3.0
-
-#### Reporting and Analytics
-
-- [ ] **Detailed Reporting**
-  - [ ] Generate comprehensive duplicate reports with statistics
-  - [ ] Export reports in multiple formats (PDF, Excel, HTML)
-  - [ ] Add visualization charts for duplicate analysis
-  - [ ] Implement scheduled scanning and reporting
 
 #### Automation
 
 - [ ] **Automated Workflows**
   - [ ] Create rules-based automatic duplicate handling
-  - [ ] Add scheduled scanning capabilities
   - [ ] Implement watch folders for automatic duplicate detection
   - [ ] Add command-line interface for batch operations
 
